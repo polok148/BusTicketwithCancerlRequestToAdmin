@@ -1,0 +1,124 @@
+﻿@using X.PagedList.Mvc.Core;
+@using X.PagedList;
+@model IPagedList<Bus_Management_System.Models.BoardingPoint>
+
+@{
+    Layout = "_AdminLayout";
+}
+
+<!-- Mobile CSS-->
+<link rel="stylesheet" href="/assets/plugins/intltelinput/css/intlTelInput.css">
+<link rel="stylesheet" href="/assets/plugins/intltelinput/css/demo.css">
+
+<!-- Tabler Icon CSS -->
+<link rel="stylesheet" href="/assets/plugins/tabler-icons/tabler-icons.min.css">
+
+
+
+<!-- Start Content -->
+<div class="content pb-0">
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success" role="alert">
+            <strong>Success - </strong> @TempData["Success"]
+        </div>
+    }
+
+    <!-- Page Header -->
+    <div class="d-flex align-items-center justify-content-between gap-2 mb-4 flex-wrap">
+        <div>
+            <h4 class="mb-1">Total BoardingPoint<span class="badge badge-soft-primary ms-2">@(ViewBag.TotalBoardingpoint > 0 ? ViewBag.TotalBoardingpoint : 0)</span></h4>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb mb-0 p-0">
+                    <li class="breadcrumb-item"><a href="index-2.html">Home</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">StopPoint</li>
+                </ol>
+            </nav>
+        </div>
+
+    </div>
+    <!-- End Page Header -->
+    <!-- card start -->
+    <div class="card border-0 rounded-0">
+        <div class="card-header d-flex align-items-center justify-content-between gap-2 flex-wrap">
+            <div class="input-icon input-icon-start position-relative">
+                <span class="input-icon-addon text-dark"><i class="ti ti-search"></i></span>
+                <input type="text" class="form-control" placeholder="Search">
+            </div>
+            <a href="@Url.Action("Create","BoardingPoint")" class="btn btn-primary"><i class="ti ti-square-rounded-plus-filled me-1"></i>Add BoardingPoint</a>
+        </div>
+        <div class="card-body">
+
+
+            <!-- table header -->
+            <!-- Contact List -->
+            <div class="table-responsive custom-table">
+                <table class="table table-nowrap" id="pages">
+                    <thead class="table-light">
+
+                        <tr>
+
+                            <th>Id</th>
+                            <th>Stop Point</th>
+                            <th>Terminal</th>
+
+                            <th class="no-sort">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model != null)
+                        {
+                            @foreach(var point in Model)
+                            {
+                                <tr>
+                                    <td>@point.BoardingPointId</td>
+                                    <td>@point.BoardingPointName</td>
+                                    <td>@(point.Terminal?.TerminalName ?? "N/A")</td>
+
+                                    <td>
+
+                                        <a href="@Url.Action("Update","BoardingPoint",new{id=point.BoardingPointId})" class="btn btn-icon btn-sm btn-soft-info rounded-pill"><i class="ti ti-edit"></i></a>
+
+                                    </td>
+                                </tr>
+                            }
+                        }
+
+                    </tbody>
+                </table>
+            </div>
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <div class="datatable-length"></div>
+                </div>
+                <div class="col-md-6">
+                    <div class="datatable-paginate"></div>
+                </div>
+            </div>
+            <!-- /Contact List -->
+
+        </div>
+    </div>
+    <!-- card end -->
+
+    <div class="d-flex justify-content-center mt-4">
+
+
+        @Html.PagedListPager(
+        Model,
+        page => Url.Action("GetAllBoardingPoints", new { page }),
+                new PagedListRenderOptions
+                {
+                    LinkToPreviousPageFormat = "«",
+                    LinkToNextPageFormat = "»",
+
+                    UlElementClasses = new[] { "pagination", "custom-pagination" },
+                    LiElementClasses = new[] { "page-item" },
+                    PageClasses = new[] { "page-link" }
+                }
+                )
+
+    </div>
+
+</div>
+

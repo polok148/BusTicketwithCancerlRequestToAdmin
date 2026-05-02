@@ -1,0 +1,488 @@
+﻿
+
+:root {
+    --primary-green: #11a44a;
+    --dark-green: #0b8a3f;
+    --orange: #f39200;
+    --text-dark: #1b2738;
+    --text-muted: #707a8a;
+    --border-color: #e4e8ed;
+    --surface: #ffffff;
+    --page: #f6f8fb;
+    --hover-bg: #f3f6f9;
+    --shadow: 0 10px 24px rgba(16,24,40,.06);
+}
+
+/** {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Inter", sans-serif;
+    background: var(--page);
+    color: var(--text-dark);
+}*/
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+
+
+/* ============================================================
+               NO BUS FOUND — MAIN CONTENT
+            ============================================================ */
+.no-bus-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px;
+    min-height: 500px;
+}
+
+/* SVG illustration area */
+.no-bus-illustration {
+    position: relative;
+    width: 260px;
+    height: 200px;
+    margin-bottom: 40px;
+}
+
+/* Road */
+.road {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 30px;
+    background: #e5e7eb;
+    border-radius: 8px;
+}
+
+.road-line {
+    position: absolute;
+    bottom: 12px;
+    left: 20px;
+    right: 20px;
+    height: 4px;
+    background: repeating-linear-gradient( 90deg, #fff 0px, #fff 24px, transparent 24px, transparent 44px );
+    border-radius: 2px;
+}
+
+/* Bus body */
+.bus-body {
+    position: absolute;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 180px;
+    height: 90px;
+    background: linear-gradient(160deg, #e2e8f0 0%, #cbd5e1 100%);
+    border-radius: 14px 14px 6px 6px;
+    border: 3px solid #94a3b8;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* Bus roof stripe */
+.bus-stripe {
+    height: 10px;
+    background: #94a3b8;
+    width: 100%;
+}
+
+/* Bus windows row */
+.bus-windows {
+    display: flex;
+    gap: 8px;
+    padding: 8px 12px;
+}
+
+.bus-window {
+    width: 28px;
+    height: 22px;
+    background: #bfdbfe;
+    border-radius: 4px;
+    border: 2px solid #93c5fd;
+    opacity: 0.7;
+}
+
+/* Bus wheels */
+.bus-wheel {
+    position: absolute;
+    bottom: 16px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #374151;
+    border: 3px solid #1f2937;
+}
+
+    .bus-wheel.left {
+        left: calc(50% - 60px);
+    }
+
+    .bus-wheel.right {
+        left: calc(50% + 30px);
+    }
+
+    /* Wheel hub */
+    .bus-wheel::after {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 8px;
+        height: 8px;
+        background: #9ca3af;
+        border-radius: 50%;
+    }
+
+/* Big X / question mark on bus */
+.bus-x {
+    position: absolute;
+    top: 8px;
+    right: -14px;
+    width: 40px;
+    height: 40px;
+    background: #fee2e2;
+    border: 3px solid #fca5a5;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    color: #ef4444;
+    font-weight: 900;
+}
+
+/* Floating sad emoji */
+.sad-emoji {
+    position: absolute;
+    top: 0;
+    left: 10px;
+    font-size: 36px;
+    animation: floatEmoji 3s ease-in-out infinite;
+}
+
+@keyframes floatEmoji {
+    0%,100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* Text Content */
+.no-bus-title {
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--text-dark);
+    margin-bottom: 12px;
+    text-align: center;
+}
+
+.no-bus-subtitle {
+    font-size: 15px;
+    color: var(--text-muted);
+    font-weight: 500;
+    text-align: center;
+    line-height: 1.7;
+    max-width: 420px;
+    margin-bottom: 36px;
+}
+
+    .no-bus-subtitle strong {
+        color: var(--text-dark);
+        font-weight: 700;
+    }
+
+/* Route badge */
+.route-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: #f0fdf4;
+    border: 1px solid rgba(17,164,74,.25);
+    border-radius: 999px;
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--primary-green);
+    margin-bottom: 36px;
+}
+
+    .route-badge i {
+        font-size: 12px;
+        opacity: .7;
+    }
+
+/* Suggestion Cards */
+/*.suggestions-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+    text-align: center;
+}
+
+.suggestions-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    width: 100%;
+    max-width: 640px;
+    margin-bottom: 36px;
+}
+
+.suggestion-card {
+    background: var(--surface);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 16px;
+    text-align: center;
+    cursor: pointer;
+    transition: all .2s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+    .suggestion-card:hover {
+        border-color: var(--primary-green);
+        box-shadow: 0 8px 20px rgba(17,164,74,.10);
+        transform: translateY(-2px);
+    }
+
+    .suggestion-card i {
+        font-size: 22px;
+        color: var(--primary-green);
+        background: #f0fdf4;
+        width: 44px;
+        height: 44px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .suggestion-card .s-route {
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--text-dark);
+    }
+
+    .suggestion-card .s-date {
+        font-size: 11px;
+        font-weight: 600;
+        color: var(--text-muted);
+    }*/
+
+/* Action Buttons */
+.no-bus-actions {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 28px;
+    background: var(--primary-green);
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: .2s ease;
+    box-shadow: 0 8px 20px rgba(17,164,74,.25);
+    font-family: 'Inter', sans-serif;
+}
+
+    .btn-primary:hover {
+        background: var(--dark-green);
+        transform: translateY(-1px);
+    }
+
+.btn-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 28px;
+    background: transparent;
+    color: var(--text-dark);
+    border: 2px solid var(--border-color);
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .2s ease;
+    font-family: 'Inter', sans-serif;
+}
+
+    .btn-outline:hover {
+        border-color: var(--primary-green);
+        color: var(--primary-green);
+        background: #f0fdf4;
+    }
+
+/* Tips section */
+.tips-box {
+    margin-top: 50px;
+    background: var(--surface);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 24px 28px;
+    width: 100%;
+    max-width: 640px;
+}
+
+    .tips-box h4 {
+        font-size: 15px;
+        font-weight: 800;
+        color: var(--text-dark);
+        margin-bottom: 16px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+        .tips-box h4 i {
+            color: var(--orange);
+        }
+
+.tips-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.tip-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 13px;
+    color: var(--text-muted);
+    font-weight: 500;
+    line-height: 1.6;
+}
+
+.tip-number {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: rgba(17,164,74,.10);
+    color: var(--primary-green);
+    font-size: 12px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+/* ============================================================
+               RESPONSIVE
+            ============================================================ */
+/*@media (max-width: 1200px) {
+    .header, .search-section, .steps-bar {
+        padding-left: 24px;
+        padding-right: 24px;
+    }
+
+    .main-container {
+        padding-left: 24px;
+        padding-right: 24px;
+        grid-template-columns: 280px 1fr;
+    }
+}*/
+
+/*@media (max-width: 992px) {
+    .header, .search-section, .steps-bar {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .main-container {
+        grid-template-columns: 1fr;
+        padding: 16px;
+        gap: 16px;
+    }
+}*/
+
+@media (max-width: 768px) {
+/*    .logo {
+        font-size: 22px;
+    }
+
+    .nav-links {
+        width: 100%;
+    }
+
+    .header-right {
+        width: 100%;
+        justify-content: flex-start;
+    }
+
+    .search-input {
+        flex: 1 1 100%;
+        min-width: 0;
+    }
+
+    .date-group {
+        flex: 1 1 100%;
+        min-width: 0;
+    }
+
+    .search-btn {
+        flex: 1 1 100%;
+    }
+
+    .suggestions-grid {
+        grid-template-columns: repeat(2,1fr);
+    }*/
+
+    .no-bus-title {
+        font-size: 22px;
+    }
+}
+
+@media (max-width: 480px) {
+/*    .header, .search-section, .steps-bar {
+        padding-left: 12px;
+        padding-right: 12px;
+    }*/
+
+    .step-item {
+        width: 100%;
+        justify-content: center;
+    }
+
+/*    .suggestions-grid {
+        grid-template-columns: 1fr;
+    }
+*/
+    .no-bus-actions {
+        flex-direction: column;
+        width: 100%;
+        max-width: 320px;
+    }
+
+    .btn-primary, .btn-outline {
+        width: 100%;
+        justify-content: center;
+    }
+}

@@ -1,0 +1,291 @@
+﻿@using Newtonsoft.Json
+
+@model Bus_Management_System.Models.EastTripManagementViewModel.TripInfoViewModel
+@{
+    Layout = "_EasyTripBDLayout";
+}
+
+
+
+<!-- ========== STEPS BAR ========== -->
+<div class="steps-bar">
+    <div class="step-item">Choose Departing Ticket <i class="fa-solid fa-chevron-right"></i></div>
+    <div class="step-item">Passenger Details <i class="fa-solid fa-chevron-right"></i></div>
+    <div class="step-item">Review &amp; Pay</div>
+
+    <!-- Timer -->
+    <div class="timer-badge">
+        <svg class="timer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10" />
+            <polyline points="12 6 12 12 16 14" />
+        </svg>
+        <span class="timer-text">04m:59s</span>
+    </div>
+
+</div>
+ <form asp-action="ProceedToPayment" asp-controller="BusTrip" method="post">
+
+   
+     @if (TempData["Error"] != null)
+{
+    <div class="error-alert">
+        <div class="error-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+        </div>
+        <div class="error-message">
+            <strong>Error:</strong> @TempData["Error"]
+        </div>
+    </div>
+}
+
+
+ <div class="booking-wrapper">
+
+        @if (Model != null)
+        {
+            
+        
+        <!-- Left Column (Form) -->
+        <div class="left-section">
+            <!-- Contact Details Card -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="icon-badge whatsapp-badge">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="white">
+                            <path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56a.977.977 0 00-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h3>Contact Details</h3>
+                        <p>To receive your E-tickets & updates</p>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Mobile No. <span class="required">*</span></label>
+                        @* <input type="text" value="@Model.userPhone"> *@
+                            <input asp-for="userPhone" class="form-control" />
+       
+                    </div>
+                    <div class="form-group">
+                        <label>Email <span class="required">*</span></label>
+                        @* <input type="email" value="@Model.userEmail"> *@
+                         <input asp-for="userEmail" class="form-control" />
+     
+                    </div>
+                </div>
+            </div>
+
+            <!-- Passenger Details -->
+            <div class="passenger-section">
+                <h2>Passenger Details</h2>
+                <p class="subtext">Please provide the details of passenger</p>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="icon-badge passenger-badge">😊</div>
+                        <div>
+                        <h3>Passenger @Model?.PassengerTripInfoViewModel?.Seats.Count</h3>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Full Name <span class="required">*</span></label>
+                            @* <input type="text" value="@Model.fullName"> *@
+                              <input asp-for="fullName" class="form-control" />
+       
+                        </div>
+
+
+                    <!-- Boarding Point Selector (Added Here) -->
+                    <div class="form-group" >
+                        <label>Select Boarding Point <span class="required">*</span></label>
+                        <div class="select-wrapper">
+                            <select class="form-control" asp-for="SelectedBoardingPoint" id="boardingSelect" onchange="updateBoardingInfo()">
+                                <option value="" disabled selected>Choose your boarding point...</option>
+                                @if (Model?.TripBoardingPoints != null && Model.TripBoardingPoints.Any())
+                                {
+                                    @foreach (var point in Model.TripBoardingPoints)
+                                    {
+                                        <option value="@point.StopPointName|@point.StopTime">@point.StopPointName - @point.StopTime</option>
+                                    }
+                                }
+
+
+                            </select>
+                            
+                        </div>
+
+                        <!-- Dynamic Info Display -->
+                        <div id="selectedBoardingDisplay" class="selected-info" style="display: none;">
+                            <span class="selected-point" id="displayPoint"></span>
+                            <span class="selected-time" id="displayTime"></span>
+                        </div>
+                    </div>
+
+                     </div>
+
+                   
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Column (Trip Summary) -->
+        <div class="right-section">
+            <div class="card trip-summary">
+                <div class="operator-name">@Model?.BusName</div>
+                <div class="operator-desc">@Model?.BusType</div>
+
+                <div class="fare-seats-row">
+                    <div>
+                        <div class="label">FARE</div>
+                    <div class="value">৳@Model?.fareAmount?.ToString("N0")</div>
+                    </div>
+                    <div>
+                        <div class="label">SEATS</div>
+                            @if (Model?.PassengerTripInfoViewModel?.Seats.Count > 0)
+                            {
+                                 <div class="value">@string.Join(", ",Model.PassengerTripInfoViewModel.Seats.Select(s => s.SeatName))</div>
+                            }
+                           
+                    </div>
+                </div>
+
+                <div class="route-container">
+                    <div class="route-point">
+                        <div class="label">DEPARTURE</div>
+                        <div class="location">@Model?.SourceCity</div>
+                        <div class="time">@Model?.DepartureTime</div>
+                        <div class="date">@Model?.TravelDate</div>
+                    </div>
+                    <div class="route-divider"></div>
+                    <div class="route-point arrival">
+                        <div class="label">ARRIVAL</div>
+                        <div class="location">@Model?.DestinationCity</div>
+                        <div class="time">@Model?.ArrivalTime</div>
+                        <div class="date">@Model?.TravelDate</div>
+                    </div>
+                </div>
+
+                <!-- Boarding Point Info Card -->
+                <div class="boarding-section">
+                    <span class="label">SELECTED BOARDING POINT</span>
+                    <div class="boarding-point-value" style="font-size: 1.1rem; font-weight: 600;" id="summaryBoardingPoint">
+                        Not Selected
+                    </div>
+                </div>
+
+            </div>
+
+         <input type="number" asp-for="TripId" hidden value="@Model?.TripId" />
+
+            <button class="payment-btn">PROCEED TO PAYMENT</button>
+            <p class="payment-note">In order to proceed to Review & Pay, please fill up the required details.</p>
+        </div>
+        }
+    </div>
+    
+    </form>
+<script>
+  
+     const data = @Html.Raw(JsonConvert.SerializeObject(new {
+                  from = Model.SourceCity,
+                  to = Model.DestinationCity
+                   }));
+
+             const from = data.from;
+            const to = data.to;
+
+       //JavaScript to handle dynamic updates
+    function updateBoardingInfo() {
+        const select = document.getElementById('boardingSelect');
+
+
+         
+
+
+        const displayDiv = document.getElementById('selectedBoardingDisplay');
+
+        const summaryPoint = document.getElementById('summaryBoardingPoint');
+
+        if (select.value && select.value !== "") {
+            const [point, time] = select.value.split('|');
+
+
+
+            // Update summary on right side
+            summaryPoint.textContent = point.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase()) + ' • ' + time;
+            summaryPoint.style.color = '#10b981';
+        } else {
+            displayDiv.style.display = 'none';
+            summaryPoint.textContent = 'Not Selected';
+            summaryPoint.style.color = '#1a1a1a';
+        }
+    }
+
+
+  
+     const expireTime = @ViewBag.ExpireTime;
+    
+    const countdown = setInterval(() => {
+
+        let now = new Date().getTime();
+        let distance = expireTime - now;
+
+        if (distance <= 0) {
+            clearInterval(countdown);
+
+
+             Swal.fire({
+                icon: "warning",
+                title: "Session Expired",
+                text: "Your booking session has expired. Please start again.",
+                confirmButtonText: "OK"
+            }).then(() => {
+
+                const rawDate = '@Model.TravelDate'; // Wed, 22 Apr
+
+                const parts = rawDate.split(',')[1].trim().split(' ');
+                // ["22", "Apr"]
+
+                const day = parts[0];
+                const monthStr = parts[1];
+
+                const months = {
+                    Jan: "01", Feb: "02", Mar: "03", Apr: "04",
+                    May: "05", Jun: "06", Jul: "07", Aug: "08",
+                    Sep: "09", Oct: "10", Nov: "11", Dec: "12"
+                };
+
+                const month = months[monthStr];
+                const year = new Date().getFullYear();
+
+                const formattedDate = `${year}-${month}-${day}`;
+
+              
+                 
+               window.location.href = `/BusTrip/SearchResult?from=${encodeURIComponent(from)}&to=${encodeURIComponent(to)}&travelDate=${encodeURIComponent(formattedDate)}`;
+
+            });
+
+            return;
+        }
+
+        let minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        let seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+        document.querySelector(".timer-text").innerText =
+            `${String(minutes).padStart(2, '0')}m:${String(seconds).padStart(2, '0')}s`;
+
+    }, 1000);
+
+
+ 
+
+
+</script>
+
+ 

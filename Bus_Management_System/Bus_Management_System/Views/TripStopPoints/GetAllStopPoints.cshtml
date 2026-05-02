@@ -1,0 +1,192 @@
+﻿@model Bus_Management_System.Models.TripViewModel.TripStopPointViewModel
+
+@{
+    Layout ="_AdminLayout";
+}
+
+
+<style>
+    .small-btn {
+        padding: 0.25rem 0.25rem; /* ছোট padding */
+        font-size: 0.75rem; /* icon ছোট হবে */
+        width: 30px;
+        height: 30px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+</style>
+
+
+<!-- Start Content -->
+<div class="content pb-0">
+
+    <!-- start row-->
+    <div class="row">
+        <div class="col-lg-10 mx-auto">
+
+            <!-- start page header -->
+            <h6 class="mb-3 fw-normal fs-14"> <a href="@Url.Action("GetAllTravelTrips", "TravelSchedules")"><i class="ti ti-arrow-left me-1"></i>Back to Trip</a></h6>
+            <!-- end page header -->
+            @if (TempData["Success"] != null)
+            {
+                <div class="alert alert-success" role="alert">
+                    <strong>Success - </strong> @TempData["Success"]
+                </div>
+            }
+
+            <div class="card">
+                <div class="card-body">
+                    <!-- Items -->
+                    <div class="border-1 border-bottom pb-3 mb-3">
+
+                        <div>
+                            <p class="mb-1 fw-semibold">Route: <span class="text-primary">@Model.Source → @Model.Destination</span></p>
+                            <p class="mb-1">
+                                Travel Date: <span class="text-dark">
+                                   @Model.TravelDate
+                                </span>
+                            </p>
+                            <p class="mb-0">
+                                Deprture Time : @(Model.DepartureTime.HasValue
+                                                                ? DateTime.Today.Add(Model.DepartureTime.Value).ToString("hh:mm tt")
+                                                                : "")<span class="text-dark"></span>
+                            </p>
+                            <p class="mb-0">
+                                Arrival Time :  @(Model.ArrivalTime.HasValue
+                                                                ? DateTime.Today.Add(Model.ArrivalTime.Value).ToString("hh:mm tt")
+                                                                : "")<span class="text-dark"></span>
+                            </p>
+                           
+                            
+                        </div>
+                    </div>
+
+                    
+                    
+                    <!-- Items -->
+                    <div class="mb-4">
+                        <div class="card-header d-flex align-items-center justify-content-between gap-2 flex-wrap">
+                            <div class="input-icon input-icon-start position-relative">
+                                
+                            </div>
+                            <a href="@Url.Action("Create", "TripStopPoints", new { tripId = ViewBag.TripId, time = ViewBag.Departure_ArrivalTime })" class="btn  bg-soft-indigo"><i class="ti ti-square-rounded-plus-filled me-1"></i>Add New Point</a>
+                        </div>
+                        <p>Boarding Points: </p>
+                        <div>
+                            <!-- Table List -->
+                            <div class="table-responsive">
+                                <table class="table table-nowrap border">
+                                    <thead class="table-light">
+                                        <tr>
+
+                                            <th>#Id</th>
+                                            <th>Boarding Point</th>
+                                            
+                                            <th>Depature Time</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                      
+                                        @if (Model!=null)
+                                        {
+                                            if (Model.TripBoardingPoints != null)
+                                            {
+                                                foreach(var point in Model.TripBoardingPoints)
+                                                {
+                                                    if (point.Type == 1)
+                                                    {
+                                                        <tr>
+
+                                                            <td>@point.TripBoardingPointId</td>
+                                                            <td>@point.BoardingPoint.BoardingPointName</td>
+                                                            <td>
+
+                                                                @(point.BoardingTime != null
+                                                                   ? DateTime.Today.Add(point.BoardingTime).ToString("hh:mm tt")
+                                                                   : "")
+                                                                 </td>
+
+                                                                  
+                                                            <td>
+                                                                <a class="btn btn-icon btn-info small-btn">
+                                                                    <i class="ti ti-edit"></i>
+                                                                </a>
+                                                            </td>
+                                                        </tr>
+                                                    }
+                                                }
+                                            }
+                                        }
+                                      
+
+                                        </tbody>
+                                     </table> <br /><br />
+
+                               @* dropoing point table *@
+
+                                <p>Dropping Points: </p>
+                                <table class="table table-nowrap border">
+                                    <thead class="table-light">
+                                        <tr>
+
+                                            <th>#Id</th>
+                                            <th>Dropping Point</th>
+
+                                            <th>Arrival Time</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+
+                                        @if (Model != null)
+                                        {
+                                            if (Model.TripBoardingPoints != null)
+                                            {
+                                                foreach (var point in Model.TripBoardingPoints)
+                                                {
+                                                    if (point.Type == 2)
+                                                    {
+                                                        <tr>
+
+                                                            <td>@point.TripBoardingPointId</td>
+                                                            <td>@point.BoardingPoint.BoardingPointName</td>
+                                                            <td>
+                                                                @(point.BoardingTime != null
+                                                                                             ? DateTime.Today.Add(point.BoardingTime).ToString("hh:mm tt")
+                                                                                              : "")
+                                                            </td>
+                                                            <td>
+                                                                <a class="btn btn-icon btn-info small-btn">
+                                                                    <i class="ti ti-edit"></i>
+                                                                </a>
+                                                            </td>
+                                                        </tr>
+                                                    }
+                                                }
+                                            }
+                                        }
+
+                                    </tbody>
+                                </table>
+
+
+
+
+
+                            </div>
+                            <!-- /Table List -->
+                        </div>
+                    </div>
+                    <!-- etart row -->
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <!-- end row-->
+
+</div>
+<!-- End Content -->

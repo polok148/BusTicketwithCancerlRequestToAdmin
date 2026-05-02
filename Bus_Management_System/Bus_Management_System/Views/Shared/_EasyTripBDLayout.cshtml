@@ -1,0 +1,103 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EasyTripBD</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="~/assets/css/Userpanel.css" asp-append-version="true">
+    <link rel="stylesheet" href="~/Bus_Management_System.styles.css" asp-append-version="true">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    
+</head>
+
+<body>
+
+    <!-- 🔥 CIRCULAR BUS TICKET LOADER -->
+    <div id="pageLoader" class="loader-wrapper">
+        <div class="spinner-ring">
+            <i class="fa-solid fa-bus spinner-icon"></i>
+        </div>
+        <p class="loading-text">Finding the best bus routes...</p>
+        <p class="loading-subtext">Please wait a moment</p>
+    </div>
+
+    <!-- Header Navigation -->
+    <header class="header">
+        <div class="logo">EasyTrip<span class="at-symbol">BD</span></div>
+
+        <nav class="nav-links">
+            <a href="#" class="nav-item active">
+                <i class="fa-solid fa-bus"></i> Bus
+            </a>
+        </nav>
+
+        <div class="header-right">
+            <!-- New Account Dropdown -->
+            <div class="account-dropdown">
+                <div class="account-trigger">
+                    <i class="fa-solid fa-circle-user fa-lg"></i>
+                    <span class="account-name">Account</span>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </div>
+
+                <div class="dropdown-menu">
+                    <a href="#"><i class="fa-solid fa-user"></i> My Profile</a>
+                    <a href="@Url.Action("Cancel","Booking")"><i class="fa-solid fa-ticket"></i> My Bookings</a>
+                    @* <a href="#"><i class="fa-solid fa-wallet"></i> Wallet</a>
+                    <a href="#"><i class="fa-solid fa-gear"></i> Settings</a> *@
+                    <hr>
+                    <a href="@Url.Action("Logout", "Account")" class="logout"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    @RenderBody()
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+                document.addEventListener('DOMContentLoaded', function() {
+            const accountDropdown = document.querySelector('.account-dropdown');
+            const dropdownMenu = document.querySelector('.dropdown-menu');
+
+            // Click Event for Account Dropdown
+            accountDropdown.addEventListener('click', function(e) {
+                e.stopPropagation();
+                dropdownMenu.classList.toggle('show');
+            });
+
+            // Close dropdown when clicking anywhere outside
+            document.addEventListener('click', function() {
+                dropdownMenu.classList.remove('show');
+            });
+
+            // Prevent closing when clicking inside dropdown
+            dropdownMenu.addEventListener('click', function(e) {
+                e.stopPropagation();
+            });
+        });
+
+        window.addEventListener("load", function () {
+            setTimeout(() => {
+                const loader = document.getElementById("pageLoader");
+                if (loader) {
+                    loader.style.opacity = "0";
+                    loader.style.visibility = "hidden";
+
+                    setTimeout(() => {
+                        loader.remove();
+                    }, 400);
+                }
+            }, 1000);
+        });
+    </script>
+</body>
+</html>

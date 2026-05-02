@@ -1,0 +1,269 @@
+is_global = true
+build_property.TargetFramework = net8.0
+build_property.TargetFramework = net8.0
+build_property.TargetPlatformMinVersion = 
+build_property.TargetPlatformMinVersion = 
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.ProjectTypeGuids = 
+build_property.ProjectTypeGuids = 
+build_property.InvariantGlobalization = 
+build_property.InvariantGlobalization = 
+build_property.PlatformNeutralAssembly = 
+build_property.PlatformNeutralAssembly = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property.RootNamespace = Bus_Management_System
+build_property.RootNamespace = Bus_Management_System
+build_property.ProjectDir = D:\Personal Folder\Asp.Net Core MVC projects\Bus_Management_System\Bus_Management_System\
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = 
+build_property.RazorLangVersion = 8.0
+build_property.SupportLocalizedComponentNames = 
+build_property.GenerateRazorMetadataSourceChecksumAttributes = 
+build_property.MSBuildProjectDirectory = D:\Personal Folder\Asp.Net Core MVC projects\Bus_Management_System\Bus_Management_System
+build_property._RazorSourceGeneratorDebug = 
+build_property.EffectiveAnalysisLevelStyle = 8.0
+build_property.EnableCodeStyleSeverity = 
+
+[D:/Personal Folder/Asp.Net Core MVC projects/Bus_Management_System/Bus_Management_System/Views/Account/EmailVerification.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxFbWFpbFZlcmlmaWNhdGlvbi5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Personal Folder/Asp.Net Core MVC projects/Bus_Management_System/Bus_Management_System/Views/Account/ForgotPassword.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxGb3Jnb3RQYXNzd29yZC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Personal Folder/Asp.Net Core MVC projects/Bus_Management_System/Bus_Management_System/Views/Account/Login.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxMb2dpbi5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Personal Folder/Asp.Net Core MVC projects/Bus_Management_System/Bus_Management_System/Views/Account/OtpVerification.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxPdHBWZXJpZmljYXRpb24uY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Personal Folder/Asp.Net Core MVC projects/Bus_Management_System/Bus_Management_System/Views/Account/Register.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxSZWdpc3Rlci5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Personal Folder/Asp.Net Core MVC projects/Bus_Management_System/Bus_Management_System/Views/Account/ResetPassword.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxSZXNldFBhc3N3b3JkLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Personal Folder/Asp.Net Core MVC projects/Bus_Management_System/Bus_Management_System/Views/Admin/Dashboard.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cRGFzaGJvYXJkLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Personal Folder/Asp.Net Core MVC projects/Bus_Management_System/Bus_Management_System/Views/Admin/EmailVerification.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cRW1haWxWZXJpZmljYXRpb24uY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Personal Folder/Asp.Net Core MVC projects/Bus_Management_System/Bus_Management_System/Views/Admin/ForgotPassword.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cRm9yZ290UGFzc3dvcmQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Personal Folder/Asp.Net Core MVC projects/Bus_Management_System/Bus_Management_System/Views/Admin/login.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cbG9naW4uY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Personal Folder/Asp.Net Core MVC projects/Bus_Management_System/Bus_Management_System/Views/Admin/ResetPassword.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cUmVzZXRQYXNzd29yZC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Personal Folder/Asp.Net Core MVC projects/Bus_Management_System/Bus_Management_System/Views/Admin/SuccessResetPassword.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cU3VjY2Vzc1Jlc2V0UGFzc3dvcmQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Personal Folder/Asp.Net Core MVC projects/Bus_Management_System/Bus_Management_System/Views/BoardingPoint/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQm9hcmRpbmdQb2ludFxDcmVhdGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Personal Folder/Asp.Net Core MVC projects/Bus_Management_System/Bus_Management_System/Views/BoardingPoint/GetAllBoardingPoints.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQm9hcmRpbmdQb2ludFxHZXRBbGxCb2FyZGluZ1BvaW50cy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Personal Folder/Asp.Net Core MVC projects/Bus_Management_System/Bus_Management_System/Views/BoardingPoint/Update.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQm9hcmRpbmdQb2ludFxVcGRhdGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Personal Folder/Asp.Net Core MVC projects/Bus_Management_System/Bus_Management_System/Views/Booking/Ticket.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQm9va2luZ1xUaWNrZXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Personal Folder/Asp.Net Core MVC projects/Bus_Management_System/Bus_Management_System/Views/BusCompany/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQnVzQ29tcGFueVxDcmVhdGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Personal Folder/Asp.Net Core MVC projects/Bus_Management_System/Bus_Management_System/Views/BusCompany/GetAllCompany.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQnVzQ29tcGFueVxHZXRBbGxDb21wYW55LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Personal Folder/Asp.Net Core MVC projects/Bus_Management_System/Bus_Management_System/Views/BusCompany/Update.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQnVzQ29tcGFueVxVcGRhdGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Personal Folder/Asp.Net Core MVC projects/Bus_Management_System/Bus_Management_System/Views/BusTrip/PaymentFail.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQnVzVHJpcFxQYXltZW50RmFpbC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Personal Folder/Asp.Net Core MVC projects/Bus_Management_System/Bus_Management_System/Views/Bus/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQnVzXENyZWF0ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Personal Folder/Asp.Net Core MVC projects/Bus_Management_System/Bus_Management_System/Views/Bus/GenerateSeat.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQnVzXEdlbmVyYXRlU2VhdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Personal Folder/Asp.Net Core MVC projects/Bus_Management_System/Bus_Management_System/Views/Bus/GetAllBuses.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQnVzXEdldEFsbEJ1c2VzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Personal Folder/Asp.Net Core MVC projects/Bus_Management_System/Bus_Management_System/Views/Bus/GetAllSeats.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQnVzXEdldEFsbFNlYXRzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Personal Folder/Asp.Net Core MVC projects/Bus_Management_System/Bus_Management_System/Views/Bus/Update.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQnVzXFVwZGF0ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Personal Folder/Asp.Net Core MVC projects/Bus_Management_System/Bus_Management_System/Views/City/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2l0eVxDcmVhdGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Personal Folder/Asp.Net Core MVC projects/Bus_Management_System/Bus_Management_System/Views/City/GetAllCities.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2l0eVxHZXRBbGxDaXRpZXMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Personal Folder/Asp.Net Core MVC projects/Bus_Management_System/Bus_Management_System/Views/City/Update.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2l0eVxVcGRhdGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Personal Folder/Asp.Net Core MVC projects/Bus_Management_System/Bus_Management_System/Views/Driver/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRHJpdmVyXENyZWF0ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Personal Folder/Asp.Net Core MVC projects/Bus_Management_System/Bus_Management_System/Views/Driver/GetAllDriver.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRHJpdmVyXEdldEFsbERyaXZlci5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Personal Folder/Asp.Net Core MVC projects/Bus_Management_System/Bus_Management_System/Views/Driver/Update.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRHJpdmVyXFVwZGF0ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Personal Folder/Asp.Net Core MVC projects/Bus_Management_System/Bus_Management_System/Views/Error/ServerError.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRXJyb3JcU2VydmVyRXJyb3IuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Personal Folder/Asp.Net Core MVC projects/Bus_Management_System/Bus_Management_System/Views/Payment/GetAllPayment.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGF5bWVudFxHZXRBbGxQYXltZW50LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Personal Folder/Asp.Net Core MVC projects/Bus_Management_System/Bus_Management_System/Views/Payment/Refund.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGF5bWVudFxSZWZ1bmQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Personal Folder/Asp.Net Core MVC projects/Bus_Management_System/Bus_Management_System/Views/Route/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUm91dGVcQ3JlYXRlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Personal Folder/Asp.Net Core MVC projects/Bus_Management_System/Bus_Management_System/Views/Route/GetAllRoute.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUm91dGVcR2V0QWxsUm91dGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Personal Folder/Asp.Net Core MVC projects/Bus_Management_System/Bus_Management_System/Views/Route/Update.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUm91dGVcVXBkYXRlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Personal Folder/Asp.Net Core MVC projects/Bus_Management_System/Bus_Management_System/Views/Shared/Error.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXEVycm9yLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Personal Folder/Asp.Net Core MVC projects/Bus_Management_System/Bus_Management_System/Views/Shared/_AdminLayout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9BZG1pbkxheW91dC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Personal Folder/Asp.Net Core MVC projects/Bus_Management_System/Bus_Management_System/Views/Shared/_EasyTripBDLayout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9FYXN5VHJpcEJETGF5b3V0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Personal Folder/Asp.Net Core MVC projects/Bus_Management_System/Bus_Management_System/Views/Shared/_ValidationScriptsPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9WYWxpZGF0aW9uU2NyaXB0c1BhcnRpYWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Personal Folder/Asp.Net Core MVC projects/Bus_Management_System/Bus_Management_System/Views/Terminal/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVGVybWluYWxcQ3JlYXRlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Personal Folder/Asp.Net Core MVC projects/Bus_Management_System/Bus_Management_System/Views/Terminal/GetAllTerminal.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVGVybWluYWxcR2V0QWxsVGVybWluYWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Personal Folder/Asp.Net Core MVC projects/Bus_Management_System/Bus_Management_System/Views/Terminal/Update.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVGVybWluYWxcVXBkYXRlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Personal Folder/Asp.Net Core MVC projects/Bus_Management_System/Bus_Management_System/Views/TicketBooking/GetAllTickets.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVGlja2V0Qm9va2luZ1xHZXRBbGxUaWNrZXRzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Personal Folder/Asp.Net Core MVC projects/Bus_Management_System/Bus_Management_System/Views/TravelSchedules/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVHJhdmVsU2NoZWR1bGVzXENyZWF0ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Personal Folder/Asp.Net Core MVC projects/Bus_Management_System/Bus_Management_System/Views/TravelSchedules/Overview.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVHJhdmVsU2NoZWR1bGVzXE92ZXJ2aWV3LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Personal Folder/Asp.Net Core MVC projects/Bus_Management_System/Bus_Management_System/Views/TripStopPoints/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVHJpcFN0b3BQb2ludHNcQ3JlYXRlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Personal Folder/Asp.Net Core MVC projects/Bus_Management_System/Bus_Management_System/Views/TripStopPoints/GetAllStopPoints.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVHJpcFN0b3BQb2ludHNcR2V0QWxsU3RvcFBvaW50cy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Personal Folder/Asp.Net Core MVC projects/Bus_Management_System/Bus_Management_System/Views/User/GetAllUsers.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVXNlclxHZXRBbGxVc2Vycy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Personal Folder/Asp.Net Core MVC projects/Bus_Management_System/Bus_Management_System/Views/_ViewImports.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdJbXBvcnRzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Personal Folder/Asp.Net Core MVC projects/Bus_Management_System/Bus_Management_System/Views/_ViewStart.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdTdGFydC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Personal Folder/Asp.Net Core MVC projects/Bus_Management_System/Bus_Management_System/Views/Booking/Cancel.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQm9va2luZ1xDYW5jZWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = b-7zq4vlliiv
+
+[D:/Personal Folder/Asp.Net Core MVC projects/Bus_Management_System/Bus_Management_System/Views/Booking/Invoice.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQm9va2luZ1xJbnZvaWNlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = b-hq1h6qec24
+
+[D:/Personal Folder/Asp.Net Core MVC projects/Bus_Management_System/Bus_Management_System/Views/BusTrip/BusNotFound.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQnVzVHJpcFxCdXNOb3RGb3VuZC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = b-ipzglg8uv8
+
+[D:/Personal Folder/Asp.Net Core MVC projects/Bus_Management_System/Bus_Management_System/Views/BusTrip/Info.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQnVzVHJpcFxJbmZvLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = b-rrgtzzkkpk
+
+[D:/Personal Folder/Asp.Net Core MVC projects/Bus_Management_System/Bus_Management_System/Views/BusTrip/PaymentSuccess.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQnVzVHJpcFxQYXltZW50U3VjY2Vzcy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = b-w4cuvbwp1u
+
+[D:/Personal Folder/Asp.Net Core MVC projects/Bus_Management_System/Bus_Management_System/Views/BusTrip/SearchResult.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQnVzVHJpcFxTZWFyY2hSZXN1bHQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = b-9gjqrau5wf
+
+[D:/Personal Folder/Asp.Net Core MVC projects/Bus_Management_System/Bus_Management_System/Views/Home/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = b-nl5cdg5fc7
+
+[D:/Personal Folder/Asp.Net Core MVC projects/Bus_Management_System/Bus_Management_System/Views/TravelSchedules/GetAllTravelTrips.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVHJhdmVsU2NoZWR1bGVzXEdldEFsbFRyYXZlbFRyaXBzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = b-7sr0bnijj7

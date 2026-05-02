@@ -1,0 +1,273 @@
+﻿@using X.PagedList.Mvc.Core;
+@using X.PagedList;
+@model IPagedList<Bus_Management_System.Models.TicketsBookingViewModel.PaymentViewModel>
+
+
+
+@{
+    Layout = "_AdminLayout";
+}
+
+<!-- Start Content -->
+<div class="content pb-0">
+
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <strong>Success - </strong> @TempData["Success"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            <strong>Error - </strong> @TempData["Error"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <!-- Page Header -->
+    <div>
+        <div>
+            <h4 class="mb-1">
+                Total Confirmed Payment
+                <span class="badge badge-soft-primary ms-2">0</span>
+            </h4>
+
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb mb-0 p-0">
+                    <li class="breadcrumb-item"><a href="#">Home</a></li>
+                    <li class="breadcrumb-item active">GetAllPayment</li>
+                </ol>
+            </nav>
+        </div>
+
+        <!-- Card -->
+        <div class="card border-0 rounded-0">
+            <div class="card-header d-flex align-items-center justify-content-between gap-2 flex-wrap">
+
+                <div class="input-icon input-icon-start position-relative">
+                    <span class="input-icon-addon text-dark">
+                        <i class="ti ti-search"></i>
+                    </span>
+                    <input type="text" class="form-control" placeholder="Search">
+                </div>
+
+
+            </div>
+
+            <!-- Table Header -->
+            <div style="text-align:end; margin:20px;">
+                <div class="dropdown">
+                    <a href="#" class="dropdown-toggle btn btn-outline-light px-2 shadow" data-bs-toggle="dropdown">
+                        <i class="ti ti-sort-ascending-2 me-2"></i>Sort By
+                    </a>
+                    <div class="dropdown-menu">
+                        <a class="dropdown-item" href="#">Recently Viewed</a>
+                        <a class="dropdown-item" href="#">Recently Added</a>
+                        <a class="dropdown-item" href="#">Ascending</a>
+                        <a class="dropdown-item" href="#">Descending</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Table -->
+            <!-- Table Container -->
+            <div class="table-responsive">
+                <table class="table table-sm" style="font-size: 0.875rem;">
+                    <thead class="table-light">
+                        <tr>
+                          
+                            <th style="width: 150px;">TransactionId</th>
+                            <th style="width: 120px;">IssuedUser</th>
+                            <th style="width: 100px;">Phone</th>
+                            <th style="width: 80px;">Amount</th>
+                            <th style="width: 80px;">PaymentMethod</th>
+                            <th style="width: 80px;">Status</th>
+                            <th style="width: 100px;">RefundStatus</th>
+                            <th style="width: 100px;">RefundDate</th>
+                            <th style="width: 100px;">Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @if (Model != null)
+                        {
+                            foreach (var ticket in Model)
+                            {
+                                <tr>
+                                   
+                                    <td>
+                                        <div>
+                                            @ticket.TransactionId
+                                        </div>
+                                    </td>
+                                    <td>@ticket.issuedByUser</td>
+                                    <td>@ticket.Phone</td>
+                                   
+                                    <td>৳@ticket.TotalAmount</td>
+                                    <td>@ticket.paymentMethod</td>
+                                 
+                                    <td>
+                                        <span class="badge @(ticket.Status == "cancelled" ? "bg-danger" : "bg-success")">
+                                            @ticket.Status
+                                        </span>
+                                    </td>
+                                    <td>
+
+                                        <span class="badge
+                                               @(string.IsNullOrEmpty(ticket.RefundStatus) ? "bg-success" :
+                                                 ticket.RefundStatus == "pending" ? "bg-warning" :
+                                                 ticket.RefundStatus == "refunded" ? "bg-success" : "bg-info")">
+
+                                    @(string.IsNullOrEmpty(ticket.RefundStatus) ? "Not Requested" : ticket.RefundStatus)
+                                </span>
+
+                                       
+                                     </td>
+                                    <td>
+                                @(ticket.RefundDate == null ? "-" : ticket.RefundDate) <br />
+                                        
+                                    </td>
+
+                                    <td>
+                                        <div class="dropdown">
+                                            <a href="#" class="btn btn-xs btn-outline-light" data-bs-toggle="dropdown">
+                                                <i class="ti ti-dots-vertical"></i>
+                                            </a>
+                                            <div class="dropdown-menu">
+                                             @if (ticket.Status == "cancelled")
+                                                {
+                                                    <a class="dropdown-item" href="@Url.Action("Refund", "Payment", new { tnx = ticket.TransactionId })"><i class="ti ti-refresh"></i> Process Refund</a>
+                                                }
+
+                                                <a class="dropdown-item" href=""> <i class="ti ti-eye"></i> View</a>
+                                               
+                                            </div>
+                                        </div>
+                                    </td>
+                                   
+                        </tr>
+                                                }
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+
+
+            @* <table class="table">
+                <thead class="table-light">
+                    <tr>
+                      
+                        <th>#</th>
+                        <th>TransactionId</th>
+                        <th>User</th>
+                        <th>Phone</th>
+                        <th>Bus</th>
+                        <th>From</th>
+                        <th>To</th>
+                        <th>Travel Date</th>
+                        <th>Seat</th>
+                        <th>Amount</th>
+                        <th>BookingDate</th>
+                        <th>Status</th>
+                        <th>RefundStatus</th>
+                       
+                       
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                  
+                    @if (Model!=null)
+                    {
+                        foreach(var ticket in Model)
+                        {
+                            <tr>
+                                <td style="width: 50px">@ticket.BookingId</td>
+                                <td style="width: 120px">
+                                    <div style="max-width: 120px;
+                                     overflow: hidden;
+                                     text-overflow: ellipsis;
+                                     white-space: nowrap;"
+                                         title="@ticket.TransactionId"
+                                         onclick="copyToClipboard('@ticket.TransactionId', this)">
+                                        @ticket.TransactionId
+                                    </div>
+                                </td>
+                                <td>@ticket.FullName</td>
+                                <td>@ticket.UserPhone</td>
+                                <td>@ticket.BusNumber</td>
+                                <td>@ticket.From</td>
+                                <td>@ticket.To</td>
+                                <td>@ticket.TravelDate</td>
+                                <td>@ticket.Seats</td>
+                                <td>৳@ticket.TotalAmount</td>
+                                <td>
+                                    @ticket.BookingDate.ToString("dd MMMM yyyy") <br />
+                                    @ticket.BookingDate.ToString("hh:mm tt")
+                                </td>
+                                <td><span class="badge bg-success">@ticket.Status</span></td>
+                                <td><span class="badge bg-success">@ticket.RefundStatus</span></td>
+                                <td>
+                            <div class="dropdown">
+                                <a href="#" class="btn btn-xs btn-outline-light" data-bs-toggle="dropdown">
+                                    <i class="ti ti-dots-vertical"></i>
+                                </a>
+                                <div class="dropdown-menu">
+                                    <a class="dropdown-item" href="#">Edit</a>
+                                    <a class="dropdown-item" href="#">View</a>
+                                    <a class="dropdown-item" href="#">Boarding Point</a>
+                                </div>
+                            </div>
+                        </td>
+                            </tr>
+                        }
+                    }
+                   
+
+                  
+
+                </tbody>
+            </table> *@
+
+        </div>
+
+        <!-- Pagination -->
+        <div class="d-flex justify-content-center mt-4">
+
+
+            @Html.PagedListPager(
+            Model,
+            page => Url.Action("GetAllPayment", new { page }),
+                        new PagedListRenderOptions
+                        {
+                            LinkToPreviousPageFormat = "«",
+                            LinkToNextPageFormat = "»",
+
+                            UlElementClasses = new[] { "pagination", "custom-pagination" },
+                            LiElementClasses = new[] { "page-item" },
+                            PageClasses = new[] { "page-link" }
+                        }
+                        )
+
+        </div>
+
+    </div>
+</div>
+<!-- End Content -->
+@* <script>
+    function copyToClipboard(text, element) {
+        navigator.clipboard.writeText(text).then(() => {
+            const originalText = element.innerText;
+            element.innerText = "Copied!";
+            setTimeout(() => {
+                element.innerText = originalText;
+            }, 1000);
+        });
+    }
+</script> *@

@@ -1,0 +1,268 @@
+﻿:root {
+    --primary-green: #11a44a;
+    --dark-green: #019247;
+    --light-green: #e8f5e9;
+    --orange: #f39200;
+    --text-dark: #1b2738;
+    --text-muted: #707a8a;
+    --border-color: #e4e8ed;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background-color: #ffffff;
+    color: var(--text-dark);
+}
+
+/* HEADER */
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 99999;
+    background: #fff;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 60px;
+    gap: 12px 18px;
+    flex-wrap: nowrap;
+    overflow: visible !important;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--primary-green);
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+}
+
+    .logo .at-symbol {
+        background: var(--primary-green);
+        color: white;
+        border-radius: 50%;
+        padding: 2px 4px;
+        font-size: 18px;
+        margin: 0 1px;
+    }
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    color: var(--text-dark);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    padding: 8px 12px;
+    border-radius: 8px;
+}
+
+    .nav-item.active {
+        border: 1px solid var(--primary-green);
+        color: var(--primary-green);
+    }
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.login-link {
+    text-decoration: none;
+    color: var(--text-dark);
+    font-weight: 600;
+    font-size: 15px;
+}
+
+/* Account Dropdown */
+.account-dropdown {
+    position: relative;
+    z-index: 10001;
+    cursor: pointer;
+    margin-left: 10px;
+}
+
+.account-trigger {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border-radius: 8px;
+}
+
+    .account-trigger:hover {
+        background-color: #f1f5f9;
+    }
+
+    .account-trigger i {
+        color: #11a44a;
+    }
+
+.account-name {
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--text-dark);
+}
+
+.dropdown-menu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background: white;
+    border: 1px solid #e4e8ed;
+    border-radius: 10px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    width: 200px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: all 0.2s ease;
+    z-index: 10002;
+    margin-top: 8px;
+}
+
+
+
+.dropdown-menu a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    text-decoration: none;
+    color: var(--text-dark);
+    font-size: 14px;
+}
+
+    .dropdown-menu a:hover {
+        background-color: #f8fafc;
+        color: var(--primary-green);
+    }
+
+.dropdown-menu hr {
+    border: none;
+    border-top: 1px solid #e4e8ed;
+    margin: 6px 0;
+}
+
+.logout {
+    color: #e63946 !important;
+}
+
+/* 🔥 CIRCULAR BUS TICKET SPINNER */
+.loader-wrapper {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #e8f5e9 0%, #ffffff 50%, #f0f7ff 100%);
+    z-index: 99999;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 24px;
+    transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+
+/* Circular spinner ring */
+.spinner-ring {
+    position: relative;
+    width: 90px;
+    height: 90px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: white;
+    box-shadow: 0 8px 25px rgba(17, 164, 74, 0.15);
+}
+
+    .spinner-ring::before {
+        content: '';
+        position: absolute;
+        width: 90px;
+        height: 90px;
+        border-radius: 50%;
+        border: 4px solid var(--light-green);
+        border-top-color: var(--primary-green);
+        border-right-color: var(--dark-green);
+        animation: spin 1.1s cubic-bezier(0.55, 0.15, 0.45, 0.85) infinite;
+    }
+
+.spinner-icon {
+    font-size: 36px;
+    color: var(--primary-green);
+    z-index: 2;
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+/* Loading text */
+.loading-text {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--primary-green);
+    letter-spacing: 0.5px;
+    text-align: center;
+}
+
+.loading-subtext {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-top: -10px;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .header {
+        padding: 15px 30px;
+    }
+
+    .nav-links {
+        display: none;
+    }
+}
+
+/* Added for JavaScript dropdown functionality */
+.dropdown-menu.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}

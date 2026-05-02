@@ -1,0 +1,112 @@
+﻿@model Bus_Management_System.Models.TicketsBookingViewModel.RefundViewModel
+@{
+	Layout = "_AdminLayout";
+}
+
+
+<!-- Page Content -->
+<div class="container mt-4">
+	@* @if (ViewBag.Error != null)
+	{
+		<div class="alert alert-primary" role="alert">
+			<strong>Error - </strong> @ViewBag.Error
+		</div>
+	} *@
+
+
+
+	<div class="card">
+		<div class="card-header d-flex align-items-center justify-content-between gap-2 flex-wrap">
+			<h5>Add Driver</h5>
+			<a href="@Url.Action("GetAllPayment","Payment")" class="btn btn-primary btn-sm">Back<i class="ti ti-chevron-right ms-1"></i></a>
+		</div>
+		<div class="card-body">
+			<form asp-action="Refund" asp-controller="Payment" method="post">
+
+				<div class="row">
+
+
+					<div class="col-md-6">
+						<div class="mb-3">
+							<label class="form-label">TNX <span class="text-danger">*</span></label>
+							<input type="text" asp-for="TransactionId" class="form-control" readonly/>
+							<span class="text-danger" asp-validation-for="TransactionId"></span>
+						</div>
+					</div>
+
+					<div class="col-md-6">
+						<div class="mb-3">
+							<label class="form-label">Issued User <span class="text-danger">*</span></label>
+							<input type="text" asp-for="issuedByUser" class="form-control" readonly />
+							<span class="text-danger" asp-validation-for="issuedByUser"></span>
+						</div>
+					</div>
+
+
+					<div class="col-md-6">
+						<div class="mb-3">
+							<label class="form-label">Email <span class="text-danger">*</span></label>
+							<input type="email" asp-for="Email" class="form-control" readonly />
+							<span class="text-danger" asp-validation-for="Email"></span>
+						</div>
+					</div>
+
+					<div class="col-md-6">
+						<div class="mb-3">
+							<label class="form-label">Phone <span class="text-danger">*</span></label>
+							<input type="text" asp-for="Phone" class="form-control" readonly />
+							<span class="text-danger" asp-validation-for="Phone"></span>
+						</div>
+					</div>
+
+					<div class="col-md-6">
+						<div class="mb-3">
+							<label class="form-label">Original Amount <span class="text-danger">*</span></label>
+							<input type="number" asp-for="OriginalAmount" class="form-control" readonly />
+							<span class="text-danger" asp-validation-for="OriginalAmount"></span>
+						</div>
+					</div>
+
+					<div class="col-md-6">
+						<div class="mb-3">
+							<label class="form-label">Refund Amount <span class="text-danger">*</span></label>
+							<input type="number" asp-for="RefundAmount" class="form-control" readonly />
+							<span class="text-danger" asp-validation-for="RefundAmount"></span>
+						</div>
+					</div>
+
+					<div class="col-md-6">
+						<div class="mb-3">
+							<label class="form-label">Payment Method <span class="text-danger">*</span></label>
+							<input type="text" asp-for="paymentMethod"  class="form-control" readonly />
+							<span class="text-danger" asp-validation-for="paymentMethod"></span>
+						</div>
+					</div>
+
+					<div class="col-md-6">
+						<div class="mb-3">
+							<label class="form-label">Refund Status <span class="text-danger">*</span></label>
+							<input type="text" asp-for="RefundStatus"  class="form-control" readonly />
+							<span class="text-danger" asp-validation-for="RefundStatus"></span>
+						</div>
+					</div>
+
+					
+
+				</div>
+
+				<div class="d-flex justify-content-end">
+				@* <button type="reset" class="btn btn-light me-2">Cancel</button> *@
+
+					<button type='submit' class='btn btn-primary'>Submit</button>
+				</div>
+
+			</form>
+		</div>
+	</div>
+</div>
+
+<!-- Scripts -->
+<script src="/assets/js/jquery-3.7.1.min.js"></script>
+<script src="/assets/js/bootstrap.bundle.min.js"></script>
+<script src="/assets/plugins/select2/js/select2.min.js"></script>

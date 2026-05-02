@@ -1,0 +1,138 @@
+﻿@model Bus_Management_System.Models.EastTripManagementViewModel.VerifyOtpViewModel
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Verify OTP</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="~/assets/css/EmailOtpVarification.css" asp-append-version="true">
+</head>
+
+<body>
+    <div class="content">
+        <h2>Verify OTP</h2>
+
+        @if (ViewBag.isBlocked == true)
+        {
+            <p class="instruction">
+                Your are blocked due to multiple failed attempts. Please try again after 1 hour.
+                
+            </p>
+
+        }
+        else
+        {
+            <p class="instruction">
+                Please enter the 6 digit code that we sent to your registered email
+                <span class="phone-number">@(ViewBag.Email ?? "your email")</span>
+            </p>
+        }
+
+       
+
+        <!-- ✅ VERIFY FORM (ONLY THIS FORM inside) -->
+        <form asp-action="OtpVerification" asp-controller="Account" method="post">
+            @* <div asp-validation-summary="All" class="otp-error"></div> *@
+           
+           
+            @if (TempData["SuccessMessage"] != null)
+            {
+                <div class="otp-success">@(TempData["SuccessMessage"] ?? "")</div>
+            }
+
+            @if (ViewBag.ErrorMessage != null)
+            {
+                <div class="otp-error">@(ViewBag.ErrorMessage ?? "")</div>
+            }
+
+            @if (ViewBag.isBlocked !=true){
+            
+
+                <div class="otp-group">
+                    <input class="otp-input" type="text" inputmode="numeric" maxlength="1" asp-for="OtpDigit1" />
+                    <input class="otp-input" type="text" inputmode="numeric" maxlength="1" asp-for="OtpDigit2" />
+                    <input class="otp-input" type="text" inputmode="numeric" maxlength="1" asp-for="OtpDigit3" />
+                    <input class="otp-input" type="text" inputmode="numeric" maxlength="1" asp-for="OtpDigit4" />
+                    <input class="otp-input" type="text" inputmode="numeric" maxlength="1" asp-for="OtpDigit5" />
+                    <input class="otp-input" type="text" inputmode="numeric" maxlength="1" asp-for="OtpDigit6" />
+                </div>
+
+                <button type="submit" class="verify-btn">Verify</button>
+
+            }
+           
+        </form>
+
+            @if (ViewBag.isBlocked != true){
+            
+      
+        <form asp-action="ResendOtp" method="post" id="resendForm" class="resend-form">
+            <button type="submit"
+                    id="btnResend"
+                    class="resend-btn"
+                    disabled
+                    data-start-seconds="@ViewBag.RemainingSeconds">
+                Resend OTP in <span id="countdown">04:59</span>
+            </button>
+        </form>
+            }
+    </div>
+    
+    <script>
+        // OTP auto-focus
+        const inputs = document.querySelectorAll('.otp-input');
+        inputs.forEach((inp, i) => {
+            inp.addEventListener('input', () => {
+                if (inp.value.length === 1 && i < inputs.length - 1) {
+                    inputs[i + 1].focus();
+                }
+            });
+
+            inp.addEventListener('keydown', (e) => {
+                if (e.key === 'Backspace' && inp.value === '' && i > 0) {
+                    inputs[i - 1].focus();
+                }
+            });
+        });
+
+        // Resend countdown (dynamic: 04:59 -> 04:58 -> ...)
+        const btnResend = document.getElementById("btnResend");
+        const countdownEl = document.getElementById("countdown");
+
+               let totalSeconds = Number(btnResend.dataset.startSeconds || 0);
+
+     
+
+        function pad2(n) { return String(n).padStart(2, "0"); }
+
+        function renderTime(seconds) {
+            const m = Math.floor(seconds / 60);
+            const s = seconds % 60;
+            countdownEl.textContent = `${pad2(m)}:${pad2(s)}`;
+        }
+
+        btnResend.disabled = true;
+        renderTime(totalSeconds);
+
+        const timer = setInterval(() => {
+            totalSeconds--;
+
+            if (totalSeconds <= 0) {
+                clearInterval(timer);
+                countdownEl.textContent = "00:00";
+                btnResend.disabled = false;
+                btnResend.innerHTML = "Resend OTP";
+            } else {
+                renderTime(totalSeconds);
+            }
+        }, 1000);
+    </script>
+
+   
+</body>
+</html>

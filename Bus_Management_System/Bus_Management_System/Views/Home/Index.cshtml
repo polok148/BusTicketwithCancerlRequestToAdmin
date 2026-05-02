@@ -1,0 +1,149 @@
+﻿@model Bus_Management_System.Models.EastTripManagementViewModel.cityListViewModel
+@{
+    Layout = "_EasyTripBDLayout";
+}
+
+<link href="~/assets/css/Index.css" rel="stylesheet" asp-append-version="true"/>
+
+<section class="hero">
+    <div class="search-container">
+        <form action="@Url.Action("index","Home")" method="post">
+            <div class="search-row">
+
+                <!-- FROM -->
+                <div class="input-group" id="fromGroup">
+                    <label>From</label>
+                    <div class="field-content">
+                        <i class="fa-solid fa-location-arrow"></i>
+                        <div class="cs-select" data-target="from">
+                            <button type="button" class="cs-trigger placeholder">Select From</button>
+                            <div class="cs-dropdown">
+                                @if (Model?.cityList != null)
+                                {
+                                    foreach (var city in Model.cityList)
+                                    {
+                                        <div class="cs-option" data-value="@city">@city</div>
+                                    }
+                                }
+                            </div>
+                        </div>
+                        <select id="from" asp-for="from" hidden>
+                            <option value=""></option>
+                            @if (Model?.cityList != null)
+                            {
+                                foreach (var city in Model.cityList)
+                                {
+                                    <option value="@city">@city</option>
+                                }
+                            }
+                        </select>
+                    </div>
+                    <div class="validation-message"><span class="text-danger" asp-validation-for="from"></span></div>
+                </div>
+
+                <!-- TO -->
+                <div class="input-group" id="toGroup">
+                    <label>To</label>
+                    <div class="field-content">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <div class="cs-select" data-target="to">
+                            <button type="button" class="cs-trigger placeholder">Select To</button>
+                            <div class="cs-dropdown">
+                                @if (Model?.cityList != null)
+                                {
+                                    foreach (var city in Model.cityList)
+                                    {
+                                        <div class="cs-option" data-value="@city">@city</div>
+                                    }
+                                }
+                            </div>
+                        </div>
+                        <select id="to" asp-for="to" hidden>
+                            <option value=""></option>
+                            @if (Model?.cityList != null)
+                            {
+                                foreach (var city in Model.cityList)
+                                {
+                                    <option value="@city">@city</option>
+                                }
+                            }
+                        </select>
+                    </div>
+                    <div class="validation-message"><span class="text-danger" asp-validation-for="to"></span></div>
+                </div>
+
+                <!-- DATE - CUSTOM FULL WIDTH CALENDAR -->
+                <div class="input-group date-picker" id="dateGroup">
+                    <label>Journey Date</label>
+                    <div class="field-content">
+                        <i class="fa-regular fa-calendar"></i>
+                        <div class="date-select-wrap">
+                            <button type="button" class="date-trigger placeholder" id="dateTrigger">Select Date</button>
+                            <div class="date-dropdown" id="dateDropdown">
+                                <div class="cal-header">
+                                    <span id="calMonthYear"></span>
+                                    <div class="cal-nav">
+                                        <button type="button" id="calPrev"><i class="fa-solid fa-chevron-up"></i></button>
+                                        <button type="button" id="calNext"><i class="fa-solid fa-chevron-down"></i></button>
+                                    </div>
+                                </div>
+                                <div class="cal-weekdays">
+                                    <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
+                                </div>
+                                <div class="cal-days" id="calDays"></div>
+                                <div class="cal-footer">
+                                    <button type="button" class="cal-clear" id="calClear">Clear</button>
+                                    <button type="button" class="cal-today" id="calToday">Today</button>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Hidden input for form submission -->
+                        <input type="hidden" id="dateInput" asp-for="TravelDate">
+                    </div>
+                    <div class="validation-message"><span class="text-danger" asp-validation-for="TravelDate"></span></div>
+                </div>
+
+                <button class="search-btn">Search</button>
+            </div>
+        </form>
+    </div>
+</section>
+
+<!-- Green Notice Banner -->
+<section class="notice-banner">
+    <div class="notice-content">
+        <div class="party-popper">🎉</div>
+        <div class="notice-text">
+            <h3>Welcome to a Smarter EasyTripBD Login!</h3>
+            <p>If you're an existing user, just reset your password once to continue.</p>
+            <p>Now access <strong>Bus</strong> and with a EasyTripBD account. Easy and secure!</p>
+        </div>
+    </div>
+  
+</section>
+
+<!-- Your Recent Searches -->
+<section class="recent-section">
+    <h2>Your Recent Searches</h2>
+    <div class="cards-grid">
+        @if (Model != null && Model.recentSearches != null)
+        {
+            foreach (var search in Model.recentSearches)
+            {
+                <a href="@Url.Action("SearchResult", "BusTrip", new { from = search.From, to = search.To, travelDate = search.TravelDate })" class="recent-card">
+                    <div class="icon-box"><i class="fa-regular fa-copy"></i></div>
+                    <div class="route-text">@search.From → @search.To</div>
+                    <div class="route-text">@search.TravelDate.ToString("dd MMM yyyy")</div>
+                </a>
+            }
+        }
+    </div>
+</section>
+
+<script src="/assets/js/disable-previoustime.js" asp-append-version="true"></script>
+
+
+
+
+
+

@@ -1,0 +1,172 @@
+﻿
+@using X.PagedList.Mvc.Core;
+@using X.PagedList;
+@model IPagedList<Bus_Management_System.Models.BusCompany>
+
+@{
+    Layout = "_AdminLayout";
+}
+
+ <!-- Start Content -->
+    <div class="content pb-0">
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success" role="alert">
+            <strong>Success - </strong> @TempData["Success"]
+        </div>
+    }
+
+   
+        <!-- Page Header -->
+        <div>
+            <div>
+            <h4 class="mb-1">Total Bus<span class="badge badge-soft-primary ms-2">@(ViewBag.TotalBuses > 0 ? ViewBag.TotalBuses : 0)</span></h4>
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb mb-0 p-0">
+                        <li class="breadcrumb-item"><a href="index-2.html">Home</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">GetAllBuses</li>
+                    </ol>
+                </nav>
+            </div>
+     
+        <!-- End Page Header -->
+        <!-- card start -->
+        <div class="card border-0 rounded-0">
+            <div class="card-header d-flex align-items-center justify-content-between gap-2 flex-wrap">
+                <div class="input-icon input-icon-start position-relative">
+                    <span class="input-icon-addon text-dark"><i class="ti ti-search"></i></span>
+                    <input type="text" class="form-control" placeholder="Search">
+                </div>
+                <a href="@Url.Action("Create", "Bus")" class="btn  bg-soft-indigo" ><i class="ti ti-square-rounded-plus-filled me-1"></i>Add New Bus</a>
+            </div>
+            <div >
+
+                <!-- table header -->
+                <div class=" mb-3">
+                   
+                   <div class="" style="text-align:end; margin:20px;">
+                        <div class="dropdown">
+                            <a href="javascript:void(0);" class="dropdown-toggle btn btn-outline-light px-2 shadow" data-bs-toggle="dropdown"><i class="ti ti-sort-ascending-2 me-2"></i>Sort By</a>
+                            <div class="dropdown-menu">
+                                <ul>
+                                    <li>
+                                        <a href="javascript:void(0);" class="dropdown-item">Recently Viewed</a>
+                                    </li>
+                                    <li>
+                                        <a href="javascript:void(0);" class="dropdown-item">Recently Added</a>
+                                    </li>
+                                    <li>
+                                        <a href="javascript:void(0);" class="dropdown-item">Ascending</a>
+                                    </li>
+                                    <li>
+                                        <a href="javascript:void(0);" class="dropdown-item">Descending</a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                       
+
+
+
+                    </div>
+                </div>
+                <!-- table header -->
+                <!-- Report List -->
+                <div>
+                    <table class="table">
+                        <thead class="table-light">
+                            <tr>
+                               
+                                <th>Bus Id</th>
+                                <th>Bus Name</th>
+                                <th>Bus Number</th>
+                                <th>Capacity</th>
+                                <th>Type</th>
+                                <th>Status</th>
+                                <th >Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                           
+                            @if (Model != null)
+                            {
+                                foreach (var company in Model)
+                                {
+                                    foreach(var bus in company.Buse)
+                                    {
+                                        
+                                    
+                                    <tr>
+
+                                        <td>
+                                            <div class="d-flex align-items-center">
+
+                                                <a href="javascript:void(0);" class="d-flex flex-column fw-medium">@bus.BusId</a>
+                                            </div>
+                                        </td>
+                                        <td><a href="#" class="__cf_email__" data-cfemail="2b49475e4e5840526b42454f05484446">@company.CompanyName</a></td>
+                                        <td>@bus.BusNumber</td>
+                                        <td>
+                                            <div class="d-flex align-items-center justify-content-between">
+                                                <span>@bus.Capacity</span>
+
+                                            </div>
+                                        </td>
+                                        <td>@bus.Type</td>
+                                            <td><span class="badge @(bus.Status == 1 ? "bg-success" : "bg-danger")">@(bus.Status == 1 ? "Active" : "Inactive")</span></td>
+                                        <td>
+                                            <div class="dropdown table-action">
+                                                <a href="#" class="action-icon btn btn-xs shadow btn-icon btn-outline-light " data-bs-toggle="dropdown" aria-expanded="false">
+                                                    <i class="ti ti-dots-vertical"></i>
+                                                </a>
+                                                <div class="dropdown-menu dropdown-menu-right">
+                                                    <a class="dropdown-item" href="@Url.Action("Update","Bus",new{id=bus.BusId})" >
+                                                        <i class="ti ti-edit text-blue me-1"></i>Edit
+                                                    </a>
+                                                        <a class="dropdown-item" href="@Url.Action("GenerateSeat","Bus",new{busId=bus.BusId,busNumber=bus.BusNumber})">
+                                                        <i class="ti ti-grid-dots me-1"></i> Generate Seat
+                                                    </a>
+                                                    <a class="dropdown-item" href="@Url.Action("GetAllSeats","Bus",new{id=bus.BusId})">
+                                                        <i class="ti ti-eye text-blue me-1"></i>View seats
+                                                    </a>
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                }
+                            }
+                          
+                            }
+                          
+
+
+                        </tbody>
+                    </table>
+                </div>
+               
+
+            </div>
+        </div>
+        <!-- card end -->
+
+        <div class="d-flex justify-content-center mt-4">
+
+
+            @Html.PagedListPager(
+            Model,
+            page => Url.Action("GetAllTravelTrips", new { page }),
+                        new PagedListRenderOptions
+                        {
+                            LinkToPreviousPageFormat = "«",
+                            LinkToNextPageFormat = "»",
+
+                            UlElementClasses = new[] { "pagination", "custom-pagination" },
+                            LiElementClasses = new[] { "page-item" },
+                            PageClasses = new[] { "page-link" }
+                        }
+                        )
+
+        </div>
+    </div>
+    </div>
+    <!-- End Content -->

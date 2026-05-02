@@ -1,0 +1,100 @@
+﻿@{
+    Layout = "_EasyTripBDLayout";
+}
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+   <!-- No Bus Found Content -->
+    <main>
+        <div class="no-bus-wrapper">
+
+            <!-- CSS Illustration -->
+            <div class="no-bus-illustration">
+                <span class="sad-emoji">😔</span>
+
+                <!-- Bus -->
+                <div class="bus-body">
+                    <div class="bus-stripe"></div>
+                    <div class="bus-windows">
+                        <div class="bus-window"></div>
+                        <div class="bus-window"></div>
+                        <div class="bus-window"></div>
+                    </div>
+                    <div class="bus-x">✕</div>
+                </div>
+
+                <!-- Wheels -->
+                <div class="bus-wheel left"></div>
+                <div class="bus-wheel right"></div>
+
+                <!-- Road -->
+                <div class="road">
+                    <div class="road-line"></div>
+                </div>
+            </div>
+
+            <!-- Title -->
+            <h1 class="no-bus-title">No Bus Found!</h1>
+
+            <!-- Subtitle -->
+            <p class="no-bus-subtitle">
+                Sorry, we couldn't find any buses for your selected route on this date.
+                Try a <strong>different date</strong> or explore
+                <strong>alternative routes</strong> below.
+            </p>
+
+           
+
+          <!-- Action Buttons -->
+            <div class="no-bus-actions">
+                <a href="@Url.Action("Index","Home")" class="btn-primary" type="button">
+                    <i class="fa-solid fa-rotate-left"></i> Modify Search
+                </a>
+               
+            </div>
+
+            <!-- Tips Box -->
+            <div class="tips-box">
+                <h4>
+                    <i class="fa-solid fa-lightbulb"></i>
+                    Tips to find available buses
+                </h4>
+                <div class="tips-list">
+                    <div class="tip-item">
+                        <div class="tip-number">1</div>
+                        <span>
+                            Try searching <strong>1–2 days earlier or later</strong>
+                            — buses on popular routes fill up fast on specific dates.
+                        </span>
+                    </div>
+                    <div class="tip-item">
+                        <div class="tip-number">2</div>
+                        <span>
+                            Check if there is a <strong>nearby city or hub</strong>
+                            you can travel to first, then connect to your destination.
+                        </span>
+                    </div>
+                    <div class="tip-item">
+                        <div class="tip-number">3</div>
+                        <span>
+                            Remove the <strong>Bus Type filter</strong> (AC / Non AC)
+                            to see all available operators on this route.
+                        </span>
+                    </div>
+                    <div class="tip-item">
+                        <div class="tip-number">4</div>
+                        <span>
+                            Some routes operate only on <strong>certain days of the week</strong>.
+                            Try weekdays if you searched on a weekend.
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    
+
+
+

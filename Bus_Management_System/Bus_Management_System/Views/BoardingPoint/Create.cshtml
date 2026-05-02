@@ -1,0 +1,67 @@
+﻿
+@model Bus_Management_System.Models.TerminalViewModel.BoardingPointViewModel
+
+@{
+	Layout = "_AdminLayout";
+}
+
+<!-- Page Content -->
+<div class="container mt-4">
+	@if (ViewBag.Error != null)
+	{
+		<div class="alert alert-primary" role="alert">
+			<strong>Error - </strong> @ViewBag.Error
+		</div>
+	}
+	<div class="card">
+		<div class="card-header d-flex align-items-center justify-content-between gap-2 flex-wrap">
+			<h5>Add New StopPoint</h5>
+			<a href="@Url.Action("GetAllBoardingPoints","BoardingPoint")" class="btn btn-primary btn-sm">Back<i class="ti ti-chevron-right ms-1"></i></a>
+		</div>
+		<div class="card-body">
+			<form asp-action="Create" asp-controller="BoardingPoint" method="post">
+
+				<div class="row">
+					<div class="col-md-6">
+						<div class="mb-3">
+							<label class="form-label">BoardingPoint Name <span class="text-danger">*</span></label>
+							<input type="text" asp-for="BoardingPointname" class="form-control" />
+							<span class="text-danger" asp-validation-for="BoardingPointname"></span>
+						</div>
+					</div>
+
+					<div class="col-md-6">
+						<div class="mb-3">
+							<label class="form-label">Terminal(Optional) <span class="text-danger">*</span></label>
+							<select asp-for="TerminalId"  class="form-select">
+								<option value="">-- Select Terminal --</option>
+								@if (Model.Terminal!=null)
+								{
+									foreach (var terminal in Model.Terminal)
+									{
+										<option value="@terminal.TerminalId">@terminal.TerminalName</option>
+									}
+								}
+
+										
+									
+							</select>
+							<span class="text-danger" asp-validation-for="TerminalId"></span>
+						</div>
+					</div>
+				</div>
+
+				<div class="d-flex justify-content-end">
+					<button type="reset" class="btn btn-light me-2">Cancel</button>
+					<button type="submit" class="btn btn-primary">Create New</button>
+				</div>
+
+			</form>
+		</div>
+	</div>
+</div>
+
+<!-- Scripts -->
+<script src="/assets/js/jquery-3.7.1.min.js"></script>
+<script src="/assets/js/bootstrap.bundle.min.js"></script>
+<script src="/assets/plugins/select2/js/select2.min.js"></script>

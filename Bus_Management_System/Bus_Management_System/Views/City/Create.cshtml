@@ -1,0 +1,57 @@
+﻿@model Bus_Management_System.Models.CityViewModel.CityViewModelcs
+@{
+	Layout = "_AdminLayout";
+}
+
+<!-- Start Content -->
+			<div class="content pb-0">
+	@if (ViewBag.CityExist != null)
+	{
+		<div class="alert alert-primary" role="alert">
+			<strong>Error - </strong> @ViewBag.CityExist
+		</div>
+	}
+				<div class="row">
+					<div class="col-lg-10 mx-auto">
+						<!-- card start -->
+						<div class="card border-0 rounded-0">
+							<div class="card-header d-flex align-items-center justify-content-between gap-2 flex-wrap">
+								<h6 class="fs-18 mb-0">Add New City</h6>
+								<a href="@Url.Action("GetAllCities","City")" class="btn btn-primary btn-sm">Back<i class="ti ti-chevron-right ms-1"></i></a>
+							</div>
+			     	     <form asp-action="Create" asp-controller="City" method="post">
+								<div class="card-body pb-0">
+									<div class="row">
+										<div class="col-lg-12">
+											<div class="mb-3">
+												<label class="form-label">City Name <span class="text-danger">*</span></label>
+												<input type="text"  asp-for="CityName" class="form-control">
+											</div>
+								<div>
+									<span style="color:palevioletred" asp-validation-for="CityName">
+
+									</span>
+										</div>
+										
+										
+										
+									</div>
+								</div>
+								<div class="card-footer d-flex align-items-center justify-content-end">
+									<button type="button" class="btn btn-light btn-sm me-2">Cancel</button>
+									<button type="submit" class="btn btn-primary btn-sm">Create New</button>
+								</div>
+							</form>
+						</div>
+	
+						<!-- card end -->
+					
+				</div>
+	</div>
+
+			</div>
+			
+
+	
+		
+	

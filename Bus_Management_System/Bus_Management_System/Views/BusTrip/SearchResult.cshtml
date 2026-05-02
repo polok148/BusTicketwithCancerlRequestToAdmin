@@ -1,0 +1,457 @@
+﻿
+@model List<Bus_Management_System.Models.EastTripManagementViewModel.TripSearchResultViewModel>
+
+@{
+    Layout = "_EasyTripBDLayout";
+}
+
+
+
+<link href="~/assets/css/BoardingDroppingpoint.css" rel="stylesheet" asp-append-version="true"/>
+<link href="~/assets/css/TripSearcheResults.css" rel="stylesheet" asp-append-version="true"/>
+<!-- ========== SEARCH BAR ========== -->
+<form class="search-barresult" action="@Url.Action("SearchResult","BusTrip")" method="get">
+
+    <section class="search-sectionresult">
+        @{
+            var fromCity = ViewBag.FromCity?.ToString() ?? "";
+            var toCity = ViewBag.ToCity?.ToString() ?? "";
+            var travelDate = ViewBag.TravelDate != null ? ((DateOnly)ViewBag.TravelDate) : (DateOnly?)null;
+            var travelDateStr = travelDate?.ToString("yyyy-MM-dd") ?? "";
+            var travelDateDisplay = travelDate?.ToString("dd MMM yyyy") ?? "Select Date";
+
+            var allCities = Model?
+            .Where(tsr => tsr.Cities != null)
+            .SelectMany(tsr => tsr.Cities)
+            .Select(c => c.CityName)
+            .Distinct()
+            .ToList() ?? new List<string>();
+        }
+
+        <form method="get" action="@Url.Action("SearchResult", "BusTrip")" style="display:contents;">
+            @* From *@
+            <div class="search-inputresult" id="fromBox">
+                <i class="fa-solid fa-location-arrow"></i>
+                <div class="cs-select" data-target="fromReal">
+                    <button type="button" class="cs-trigger @(string.IsNullOrEmpty(fromCity) ? "placeholder" : "")" id="fromTrigger">
+                        @(string.IsNullOrEmpty(fromCity) ? "Select From" : fromCity)
+                    </button>
+                    <div class="cs-dropdown">
+                        @foreach (var city in allCities)
+                        {
+                            <div class="cs-option @(city == fromCity ? "active" : "")" data-value="@city">@city</div>
+                        }
+                    </div>
+                </div>
+                <select id="fromReal" name="from" hidden>
+                    <option value="@fromCity" selected>@fromCity</option>
+                    @foreach (var city in allCities)
+                    {
+                        <option value="@city">@city</option>
+                    }
+                </select>
+            </div>
+
+            @* Swap *@
+            <button class="swap-btnresult" type="button" onclick="swapResultValues()" title="Swap">
+                <i class="fa-solid fa-right-left"></i>
+            </button>
+
+            @* To *@
+            <div class="search-inputresult" id="toBox">
+                <i class="fa-solid fa-location-dot"></i>
+                <div class="cs-select" data-target="toReal">
+                    <button type="button" class="cs-trigger @(string.IsNullOrEmpty(toCity) ? "placeholder" : "")" id="toTrigger">
+                        @(string.IsNullOrEmpty(toCity) ? "Select To" : toCity)
+                    </button>
+                    <div class="cs-dropdown">
+                        @foreach (var city in allCities)
+                        {
+                            <div class="cs-option @(city == toCity ? "active" : "")" data-value="@city">@city</div>
+                        }
+                    </div>
+                </div>
+                <select id="toReal" name="to" hidden>
+                    <option value="@toCity" selected>@toCity</option>
+                    @foreach (var city in allCities)
+                    {
+                        <option value="@city">@city</option>
+                    }
+                </select>
+            </div>
+
+            @* Date *@
+            <div class="date-groupresult" id="dateBox">
+                <div class="date-select-wrap">
+                    <button type="button" class="date-trigger @(travelDate == null ? "placeholder" : "")" id="dateTrigger">
+                        @travelDateDisplay
+                    </button>
+                    <div class="date-dropdown" id="dateDropdown">
+                        <div class="cal-header">
+                            <span id="calMonthYear"></span>
+                            <div class="cal-nav">
+                                <button type="button" id="calPrev"><i class="fa-solid fa-chevron-up"></i></button>
+                                <button type="button" id="calNext"><i class="fa-solid fa-chevron-down"></i></button>
+                            </div>
+                        </div>
+                        <div class="cal-weekdays">
+                            <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
+                        </div>
+                        <div class="cal-days" id="calDays"></div>
+                        <div class="cal-footer">
+                            <button type="button" class="cal-clear" id="calClear">Clear</button>
+                            <button type="button" class="cal-today" id="calToday">Today</button>
+                        </div>
+                    </div>
+                </div>
+                <input type="hidden" name="TravelDate" id="dateReal" value="@travelDateStr">
+            </div>
+
+            @* Search *@
+            <button class="search-btnresult" style="background-color:#11a44a" type="submit">SEARCH</button>
+        </form>
+    </section>
+
+
+
+    
+</form>
+
+    <!-- ========== STEPS BAR ========== -->
+    <div class="steps-bar">
+        <div class="step-item">Choose Departing Ticket <i class="fa-solid fa-chevron-right"></i></div>
+        <div class="step-item">Passenger Details <i class="fa-solid fa-chevron-right"></i></div>
+        <div class="step-item">Review &amp; Pay</div>
+    </div>
+
+    <!-- ========== MAIN CONTENT ========== -->
+    <div class="main-container">
+        <aside class="filters-sidebar">
+        <h3>Filters <button class="reset-btn" type="button" onclick="resetFilters()">RESET</button></h3>
+            <div class="filter-group">
+                <span class="filter-label">Bus Type</span>
+                <div class="radio-group">
+                <label><input type="radio" id="acRadio" name="bus_type" value="AC"> AC</label>
+                <label><input type="radio" id="nonAcRadio" name="bus_type" value="Non AC"> Non AC</label>
+                </div>
+            </div>
+            <div class="filter-group">
+                <span class="filter-label">Operator</span>
+                <select class="custom-select" name="operator">
+                    @* <option selected>Search Operator</option> *@
+                <option value="">All Operators</option>
+                @if(Model!=null && Model.Count >0)
+                {
+              foreach (var bus in Model.Select(x => x.BusName).Distinct())
+                    {
+                        if (!string.IsNullOrEmpty(bus))
+                        {
+                            <option value="@bus">@bus</option>
+                        }
+                       
+                      
+                    }
+                }
+               
+                </select>
+            </div>
+           
+        </aside>
+
+        <main>
+
+            <!-- ── Card 1 ── -->
+        @if(Model!=null && Model.Count > 0)
+        {
+            foreach(var trip in Model)
+            {
+                <div class="bus-card"
+                     data-type="@trip.BusType"
+                     data-name="@trip.BusName">
+
+                    <div class="bus-info">
+                        <h4>@trip.BusName</h4>
+                        <div class="bus-details">@trip.BusType </div>
+                        <div class="bus-route">
+                            <b>Route:</b> @trip.SourceCity - @trip.DestinationCity
+                        </div>
+                    </div>
+                    <div class="timeline-container">
+                        <div class="time-block">
+                            <span class="time">@DateTime.Today.Add(trip.DepartureTime).ToString("hh:mm tt")</span>
+                            <span class="date">@trip.TravelDate.ToDateTime(TimeOnly.MinValue).ToString("ddd, dd MMM")<br>@trip.SourceCity</span>
+                        </div>
+                        <div class="journey-line">
+                            <div class="line"></div>
+                            <div class="journey-info">
+                                @{
+                                    var duration = trip.ArrivalTime >= trip.DepartureTime
+                                    ? trip.ArrivalTime - trip.DepartureTime
+                                    : (TimeSpan.FromHours(24) - trip.DepartureTime) + trip.ArrivalTime;
+                                    var durationText = $"{duration.Hours}h {duration.Minutes}m";
+                                }
+                                <div class="duration">@durationText</div>
+                                <i class="fa-solid fa-bus bus-icon"></i>
+                            </div>
+                        </div>
+                        <div class="time-block">
+                            <span class="time">@DateTime.Today.Add(trip.ArrivalTime).ToString("hh:mm tt")</span>
+                            <span class="date">@trip.TravelDate.ToDateTime(TimeOnly.MinValue).ToString("ddd, dd MMM")<br>@trip.DestinationCity</span>
+                        </div>
+                    </div>
+                    <div class="price-section">
+                        <span class="price">৳@trip.FareAmount</span>
+                        <div>
+                            <!-- BOOK TICKET opens seat panel -->
+                            <button class="book-btn" type="button" onclick="openSeatPanel(@trip.BusId,@trip.TripId,@trip.FareAmount)">
+                                BOOK TICKET
+                            </button>
+                            <div class="seats-left">@trip.AvailableSeat Seat(s) Available</div>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <div class="action-btns">
+                            <button class="action-btn cancel-trigger" type="button" onclick="openCancelPanel()">
+                                <i class="fa-solid fa-circle-xmark"></i> Cancellation Policy
+                            </button>
+                            <button class="action-btn panel-trigger" type="button" onclick="openTripPanel('boarding', @trip.TripId)">
+                                <i class="fa-solid fa-map-pin"></i> Boarding Point
+                            </button>
+                            <button class="action-btn panel-trigger" type="button" onclick="openTripPanel('dropping', @trip.TripId)">
+                                <i class="fa-solid fa-flag-checkered"></i> Dropping Point
+                            </button>
+
+                        </div>
+                        <div class="info-banner">
+                            <span class="info-badge">Info</span>
+                            Departs from @trip.SourceCity on @trip.TravelDate.ToDateTime(TimeOnly.MinValue).ToString("ddd, dd MMM") at @DateTime.Today.Add(trip.DepartureTime).ToString("hh:mm tt")
+                        </div>
+                    </div>
+                </div>
+
+            }
+        }
+          
+
+        </main>
+    </div>
+
+    <!-- ============================================================
+         SHARED OVERLAY
+    ============================================================ -->
+    <div class="offcanvas-overlay" id="overlay" onclick="closeAll()"></div>
+
+    <!-- ============================================================
+         PANEL 1 — SELECT SEATS
+    ============================================================ -->
+    <aside class="offcanvas-panel" id="seatPanel"
+           role="dialog" aria-modal="true" aria-label="Select Seats">
+
+        <div class="panel-header">
+            <h2>Select Seats</h2>
+            <button class="close-btn" onclick="closeAll()" title="Close">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <!-- Tabs -->
+        <nav class="tab-nav">
+            <button class="tab-item active" type="button">
+                <i class="fa-solid fa-chair"></i> Seats
+            </button>
+            <button class="tab-item" type="button">
+                <i class="fa-regular fa-star"></i> Amenities
+            </button>
+            <button class="tab-item" type="button">
+                <i class="fa-regular fa-shield"></i> Policies
+            </button>
+            <button class="tab-item" type="button">
+                <i class="fa-solid fa-location-dot"></i> Trip Details
+            </button>
+        </nav>
+
+        <div class="panel-body">
+
+
+        <!-- Bus info -->
+        <div class="seat-bus-info">
+
+            <div class="seat-bus-text">
+                <h4 id="busName"></h4>
+                <p id="busType"></p>
+                <p id="busNumber"></p>
+            </div>
+        </div>
+
+        <!-- Journey strip -->
+        <div class="seat-journey">
+            <div class="sj-col">
+                <span class="sj-label">Departure</span>
+                <span class="sj-city" id="sourceCity"></span>
+                <span class="sj-time" id="departureTime"></span>
+                <span class="sj-date" id="travelDate"></span>
+            </div>
+
+            <div class="sj-arrow">
+                <div class="sj-dashed"></div>
+            </div>
+
+            <div class="sj-col right">
+                <span class="sj-label">Arrival</span>
+                <span class="sj-city" id="destinationCity"></span>
+                <span class="sj-time" id="arrivalTime"></span>
+
+                <span class="sj-date" id="arrivalDate"></span>
+            </div>
+        </div>
+
+
+        
+            <p class="sj-warn" style="margin-bottom:20px;">
+                <i class="fa-solid fa-circle-info" style="color:var(--text-muted);"></i>
+                Trip time may delay due to traffic
+            </p>
+
+            <!-- Max seats notice -->
+            <div class="max-seats-notice">
+                Maximum <strong>4 seats</strong> can be selected.
+            </div>
+
+            <!-- Legend -->
+            <div class="seat-legend">
+                <div class="legend-item">
+                    <div class="legend-box"></div> Available
+                </div>
+                <div class="legend-item">
+                    <div class="legend-box sold"></div> Sold
+                </div>
+                <div class="legend-item">
+                    <div class="legend-box selected"></div> Selected
+                </div>
+            </div>
+
+            <!-- Seat Grid -->
+        <div id="seatsContainer" class="seat-grid-wrapper">
+          
+
+        </div>
+        <!-- /seat-grid-wrapper -->
+        </div><!-- /panel-body -->
+        <!-- Sticky Footer -->
+        <div class="seat-panel-footer">
+            <div class="footer-summary">
+                <span class="selected-count" id="selectedCount">0 ticket(s) selected</span>
+                <span class="selected-price" id="selectedPrice">৳0</span>
+            </div>
+        <button class="continue-btn" id="continueBtn" onclick="proceedBooking()" disabled type="button">
+                CONTINUE
+            </button>
+        </div>
+
+    </aside>
+
+    <!-- ============================================================
+         PANEL 2 — TRIP DETAILS (Boarding / Dropping)
+    ============================================================ -->
+    <aside class="offcanvas-panel" id="tripPanel"
+           role="dialog" aria-modal="true" aria-label="Trip Details">
+        <div class="panel-header">
+            <h2>Trip Details</h2>
+            <button class="close-btn" onclick="closeAll()" title="Close">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        <nav class="tab-nav">
+            <button class="tab-item" type="button"><i class="fa-solid fa-chair"></i> Seats</button>
+            <button class="tab-item" type="button"><i class="fa-regular fa-star"></i> Amenities</button>
+            <button class="tab-item" type="button"><i class="fa-regular fa-shield"></i> Policies</button>
+            <button class="tab-item active" type="button"><i class="fa-solid fa-location-dot"></i> Trip Details</button>
+        </nav>
+        <div class="panel-body">
+            <h3 class="section-title">Trip Details</h3>
+            <div class="toggle-group">
+                <button class="toggle-btn active" id="boardingBtn" type="button" onclick="switchTab('boarding')">Boarding</button>
+                <button class="toggle-btn" id="droppingBtn" type="button" onclick="switchTab('dropping')">Dropping</button>
+            </div>
+
+        <div class="stop-content active" id="boardingContent"></div>
+
+
+        <div class="stop-content" id="droppingContent"></div>
+               
+                
+            
+        </div>
+    </aside>
+
+    <!-- ============================================================
+         PANEL 3 — CANCELLATION POLICY
+    ============================================================ -->
+    <aside class="offcanvas-panel" id="cancelPanel"
+           role="dialog" aria-modal="true" aria-label="Cancellation Policy">
+        <div class="panel-header">
+            <h2>Cancellation Policy</h2>
+            <button class="close-btn" onclick="closeAll()" title="Close">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        <nav class="tab-nav">
+            <button class="tab-item" type="button"><i class="fa-solid fa-chair"></i> Seats</button>
+            <button class="tab-item" type="button"><i class="fa-regular fa-star"></i> Amenities</button>
+            <button class="tab-item active" type="button"><i class="fa-regular fa-shield"></i> Policies</button>
+            <button class="tab-item" type="button"><i class="fa-solid fa-location-dot"></i> Trip Details</button>
+        </nav>
+        <div class="panel-body">
+            <h3 class="section-title">Cancellation Policy</h3>
+            <div class="cancel-notice">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+                <p>Cancellation charges are applied based on how far in advance you cancel before the scheduled departure. <strong>Please read the policy carefully before booking.</strong></p>
+            </div>
+            <table class="policy-table">
+                <thead>
+                    <tr>
+                        <th>Time Before Departure</th>
+                        <th>Cancellation Charge</th>
+                        <th>Refund Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><i class="fa-solid fa-clock" style="color:var(--primary-green);margin-right:8px;"></i>More than 24 hours</td>
+                        <td><strong>0%</strong> of ticket price</td>
+                        <td><span class="refund-badge full"><i class="fa-solid fa-circle-check"></i> Full Refund</span></td>
+                    </tr>
+                    <tr>
+                        <td><i class="fa-solid fa-clock" style="color:var(--orange);margin-right:8px;"></i>12 – 24 hours</td>
+                        <td><strong>25%</strong> of ticket price</td>
+                        <td><span class="refund-badge partial"><i class="fa-solid fa-circle-half-stroke"></i> 75% Refund</span></td>
+                    </tr>
+                    <tr>
+                        <td><i class="fa-solid fa-clock" style="color:#f59e0b;margin-right:8px;"></i>6 – 12 hours</td>
+                        <td><strong>50%</strong> of ticket price</td>
+                        <td><span class="refund-badge partial"><i class="fa-solid fa-circle-half-stroke"></i> 50% Refund</span></td>
+                    </tr>
+                    <tr>
+                        <td><i class="fa-solid fa-clock" style="color:var(--red);margin-right:8px;"></i>Less than 6 hours</td>
+                        <td><strong>100%</strong> of ticket price</td>
+                        <td><span class="refund-badge none"><i class="fa-solid fa-circle-xmark"></i> No Refund</span></td>
+                    </tr>
+                    <tr>
+                        <td><i class="fa-solid fa-ban" style="color:var(--red);margin-right:8px;"></i>After departure</td>
+                        <td><strong>100%</strong> of ticket price</td>
+                        <td><span class="refund-badge none"><i class="fa-solid fa-circle-xmark"></i> No Refund</span></td>
+                    </tr>
+                </tbody>
+            </table>
+            <h3 class="section-title">Important Notes</h3>
+            <div class="policy-notes">
+                <div class="policy-note note-info"><i class="fa-solid fa-circle-info"></i><p>Refunds are processed within <strong>5–7 business days</strong> to the original payment method.</p></div>
+                <div class="policy-note note-warn"><i class="fa-solid fa-triangle-exclamation"></i><p><strong>Service charges and convenience fees</strong> are non-refundable regardless of when the ticket is cancelled.</p></div>
+                <div class="policy-note note-warn"><i class="fa-solid fa-calendar-xmark"></i><p>In case of <strong>bus cancellation by the operator</strong>, a full refund will be issued automatically within 3 business days.</p></div>
+                <div class="policy-note note-danger"><i class="fa-solid fa-circle-xmark"></i><p><strong>Tickets cannot be transferred</strong> to another passenger or another journey date after booking.</p></div>
+            </div>
+        </div>
+    </aside>
+    <script src="/assets/js/busSearch.js" asp-append-version="true"></script>
+
+

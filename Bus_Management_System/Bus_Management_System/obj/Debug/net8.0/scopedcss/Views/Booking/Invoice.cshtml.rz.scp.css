@@ -1,0 +1,333 @@
+
+
+body[b-hq1h6qec24] {
+    background-color: #f4f4f4;
+}
+
+.ticket-container[b-hq1h6qec24] {
+    max-width: 850px;
+    margin: 20px auto;
+    padding: 0 15px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #000;
+}
+
+.ticket-page[b-hq1h6qec24] {
+    border: 2px solid #000;
+    background: #fff;
+    width: 100%;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+/* ===== BUTTONS AREA (NO PRINT) ===== */
+.action-buttons[b-hq1h6qec24] {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 20px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.btn[b-hq1h6qec24] {
+    padding: 10px 20px;
+    font-size: 14px;
+    border-radius: 5px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: opacity 0.2s;
+}
+
+    .btn:hover[b-hq1h6qec24] {
+        opacity: 0.9;
+    }
+
+.btn-primary[b-hq1h6qec24] {
+    background-color: #0d6efd;
+    color: white;
+}
+
+.btn-secondary[b-hq1h6qec24] {
+    background-color: #6c757d;
+    color: white;
+}
+
+.btn-success[b-hq1h6qec24] {
+    background-color: #198754;
+    color: white;
+}
+
+/* ===== HEADER ===== */
+.ticket-header[b-hq1h6qec24] {
+    padding: 20px;
+    border-bottom: 1px solid #ccc;
+    text-align: center;
+}
+
+    .ticket-header h2[b-hq1h6qec24] {
+        font-size: 20px;
+        font-weight: bold;
+        margin: 0 0 5px 0;
+    }
+
+    .ticket-header p[b-hq1h6qec24] {
+        font-size: 13px;
+        color: #555;
+        margin: 0;
+    }
+
+/* ===== FLEX LAYOUT FOR SUMMARY ===== */
+.summary-wrapper[b-hq1h6qec24] {
+    display: flex;
+    flex-wrap: wrap;
+    border-bottom: 1px solid #000;
+}
+
+.summary-left[b-hq1h6qec24] {
+    flex: 2;
+    min-width: 300px;
+    padding: 15px;
+    border-right: 1px solid #000;
+}
+
+.summary-right[b-hq1h6qec24] {
+    flex: 1;
+    min-width: 250px;
+    padding: 15px;
+    background: #f9f9f9;
+}
+
+/* PNR Line */
+.pnr-line[b-hq1h6qec24] {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+
+.pnr-val[b-hq1h6qec24], .date-val[b-hq1h6qec24] {
+    font-weight: bold;
+    font-size: 15px;
+}
+
+/* Info Grid */
+.info-grid[b-hq1h6qec24] {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+    .info-grid td[b-hq1h6qec24] {
+        padding: 5px;
+        font-size: 13px;
+        vertical-align: top;
+    }
+
+    .info-grid .lbl[b-hq1h6qec24] {
+        font-weight: bold;
+        text-align: right;
+        width: 100px;
+    }
+
+/* Payment Box */
+.pay-title[b-hq1h6qec24] {
+    font-weight: bold;
+    text-decoration: underline;
+    font-size: 14px;
+    margin-bottom: 10px;
+    display: block;
+}
+
+.pay-row[b-hq1h6qec24] {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+    .pay-row td[b-hq1h6qec24] {
+        font-size: 13px;
+        padding: 5px 0;
+    }
+
+    .pay-row .pay-lbl[b-hq1h6qec24] {
+        font-weight: bold;
+    }
+
+    .pay-row .pay-val[b-hq1h6qec24] {
+        text-align: right;
+    }
+
+/* ===== PASSENGER SECTION ===== */
+.passenger-section[b-hq1h6qec24] {
+    border-bottom: 2px solid #000;
+}
+
+.passenger-head[b-hq1h6qec24] {
+    display: flex;
+    background: #eee;
+    border-bottom: 1px solid #000;
+    font-weight: bold;
+    text-align: center;
+}
+
+    .passenger-head div[b-hq1h6qec24], .passenger-data div[b-hq1h6qec24] {
+        flex: 1;
+        padding: 10px;
+        font-size: 14px;
+    }
+
+        .passenger-head div:first-child[b-hq1h6qec24], .passenger-data div:first-child[b-hq1h6qec24] {
+            border-right: 1px solid #000;
+        }
+
+.passenger-data[b-hq1h6qec24] {
+    display: flex;
+    text-align: center;
+}
+
+/* ===== POWERED BY ===== */
+.powered-bar[b-hq1h6qec24] {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    padding: 15px 20px;
+    border-bottom: 1px solid #ccc;
+    text-align: center;
+}
+
+.powered-item[b-hq1h6qec24] {
+    flex: 1;
+    min-width: 150px;
+    margin: 10px 0;
+}
+
+.powered-small[b-hq1h6qec24] {
+    font-size: 11px;
+    color: #888;
+}
+
+.powered-big[b-hq1h6qec24] {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+/* ===== BOTTOM SUMMARY ===== */
+.bottom-wrapper[b-hq1h6qec24] {
+    display: flex;
+    flex-wrap: wrap;
+    border-bottom: 2px solid #000;
+}
+
+.bottom-left[b-hq1h6qec24] {
+    flex: 1;
+    min-width: 280px;
+    padding: 15px;
+    border-right: 1px solid #ccc;
+}
+
+.bottom-right[b-hq1h6qec24] {
+    flex: 2;
+    min-width: 300px;
+    padding: 15px;
+}
+
+.bottom-title[b-hq1h6qec24] {
+    font-weight: bold;
+    font-size: 14px;
+    margin-bottom: 10px;
+    display: block;
+}
+
+.bottom-info[b-hq1h6qec24] {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+    .bottom-info td[b-hq1h6qec24] {
+        padding: 4px 5px;
+        font-size: 13px;
+        vertical-align: top;
+    }
+
+    .bottom-info .lbl[b-hq1h6qec24] {
+        font-weight: bold;
+        text-align: right;
+        width: 130px;
+    }
+
+/* ===== TERMS ===== */
+.terms-section[b-hq1h6qec24] {
+    padding: 15px 20px;
+}
+
+.terms-title[b-hq1h6qec24] {
+    font-weight: bold;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.terms-grid[b-hq1h6qec24] {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+    .terms-grid ol[b-hq1h6qec24] {
+        padding-left: 20px;
+        font-size: 12px;
+        line-height: 1.6;
+        margin: 0;
+    }
+
+/* ===== RESPONSIVE BREAKPOINTS ===== */
+@media (max-width: 600px) {
+    .summary-left[b-hq1h6qec24], .summary-right[b-hq1h6qec24], .bottom-left[b-hq1h6qec24], .bottom-right[b-hq1h6qec24] {
+        border-right: none;
+        border-bottom: 1px solid #eee;
+        flex: 1 1 100%;
+    }
+
+    .terms-grid[b-hq1h6qec24] {
+        grid-template-columns: 1fr;
+    }
+
+    .pnr-line[b-hq1h6qec24] {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+    }
+}
+
+/* ===== PRINT STYLES ===== */
+@media print {
+    body[b-hq1h6qec24] {
+        background: #fff;
+        margin: 0;
+        padding: 0;
+    }
+    /* Hide buttons when printing */
+    .no-print[b-hq1h6qec24] {
+        display: none !important;
+    }
+
+    .ticket-container[b-hq1h6qec24] {
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        max-width: 100%;
+    }
+
+    .ticket-page[b-hq1h6qec24] {
+        box-shadow: none;
+        border: 1px solid #000;
+        width: 100%;
+    }
+    /* Ensure black text on white background */
+    *[b-hq1h6qec24] {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+}

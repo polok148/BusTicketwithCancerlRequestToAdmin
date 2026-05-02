@@ -1,0 +1,309 @@
+﻿
+
+
+
+
+ <!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+	<!-- Meta Tags -->
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<title>EasyTrip Admin Dashboard</title>
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="Streamline your business with our advanced CRM template. Easily integrate and customize to manage sales, support, and customer interactions efficiently. Perfect for any business size">
+	<meta name="keywords" content="Advanced CRM template, customer relationship management, business CRM, sales optimization, customer support software, CRM integration, customizable CRM, business tools, enterprise CRM solutions">
+	<meta name="author" content="Dreams Technologies">
+	<meta name="robots" content="index, follow">
+
+	
+
+
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+	
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+	
+
+	<!-- প্লাগইন CSS -->
+	<link rel="stylesheet" href="~/assets/plugins/tabler-icons/tabler-icons.min.css" asp-append-version="true">
+	<link rel="stylesheet" href="~/assets/plugins/simplebar/simplebar.min.css" asp-append-version="true">
+	<link rel="stylesheet" href="~/assets/plugins/daterangepicker/daterangepicker.css" asp-append-version="true">
+
+	
+	<link rel="stylesheet" href="~/assets/css/style.css" asp-append-version="true">
+</head>
+
+<body id="dash-main-div">
+	
+	<!-- Begin Wrapper -->
+	<div class="main-wrapper">
+
+		<!-- Topbar Start -->
+		<header class="navbar-header">
+			<div class="page-container topbar-menu">
+				<div class="d-flex align-items-center gap-2">
+
+					<!-- Logo -->
+					<a href="index-2.html" class="logo">
+
+						 <!-- Logo Normal -->
+						<span class="logo-light">
+							<span class="logo-lg"><img src="/assets/img/logo.svg" alt="logo"></span>
+							<span class="logo-sm"><img src="/assets/img/logo-small.svg" alt="small logo"></span>
+						</span>
+
+						<!-- Logo Dark -->
+						<span class="logo-dark">
+							<span class="logo-lg"><img src="/assets/img/logo-white.svg" alt="dark logo"></span>
+						</span> 
+					</a>
+
+					<!-- Sidebar Mobile Button -->
+					<a id="mobile_btn" class="mobile-btn" href="#sidebar">
+						<i class="ti ti-menu-deep fs-24"></i>
+					</a>
+
+					
+
+				
+
+				</div>
+
+				<div class="d-flex align-items-center">
+
+				
+					<!-- Minimize -->
+					<!-- Light/Dark Mode Button -->
+					<div class="header-item d-none d-sm-flex me-2">
+						<button class="topbar-link btn topbar-link" id="light-dark-mode" type="button">
+							<i class="ti ti-moon fs-16"></i>
+						</button>
+					</div>
+
+				
+
+					<!-- User Dropdown -->
+					<div class="dropdown profile-dropdown d-flex align-items-center justify-content-center">
+						<a href="javascript:void(0);" class="topbar-link dropdown-toggle drop-arrow-none position-relative" data-bs-toggle="dropdown" data-bs-offset="0,22" aria-haspopup="false" aria-expanded="false">
+							<img src="/assets/img/admin.jpg" width="38" class="rounded-1 d-flex" alt="user-image">
+							
+							<span class="online text-success"><i class="ti ti-circle-filled d-flex bg-white rounded-circle border border-1 border-white"></i></span>
+						</a>
+						<div class="dropdown-menu dropdown-menu-end dropdown-menu-md p-2">
+
+
+							<!-- Item-->
+							<a href="profile-settings.html" class="dropdown-item">
+								<i class="ti ti-settings me-1 align-middle"></i>
+								<span class="align-middle">My Profile</span>
+							</a>
+
+							<!-- Item-->
+							<div class="pt-2 mt-2 border-top">
+								<a href="@Url.Action("logout","Admin")" class="dropdown-item text-danger">
+									<i class="ti ti-logout me-1 fs-17 align-middle"></i>
+									<span class="align-middle">Sign Out</span>
+								</a>
+							</div>
+						</div>
+					</div>
+
+				</div>
+			</div>
+		</header>
+		<!-- Topbar End -->
+		<!-- Search Modal -->
+		<div class="modal fade" id="searchModal">
+			<div class="modal-dialog modal-lg">
+				<div class="modal-content bg-transparent">
+					<div class="card shadow-none mb-0">
+						<div class="px-3 py-2 d-flex flex-row align-items-center" id="search-top">
+							<i class="ti ti-search fs-22"></i>
+							<input type="search" class="form-control border-0" placeholder="Search">
+							<button type="button" class="btn p-0" data-bs-dismiss="modal" aria-label="Close"><i class="ti ti-x fs-22"></i></button>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<!-- Sidenav Menu Start -->
+		<div class="sidebar" id="sidebar">
+
+			<!-- Start Logo -->
+			<div class="sidebar-logo">
+				<div>
+					<!-- Logo Normal -->
+					<a href="#" class="logo logo-normal" >
+						<img src="/assets/img/buslogo.jpg" style="width:70px;height:70px" alt="Logo">
+					</a>
+
+				</div>
+				
+				
+			</div>
+			<!-- End Logo -->
+			<!-- Sidenav Menu -->
+			<div class="sidebar-inner" data-simplebar>
+				<div id="sidebar-menu" class="sidebar-menu">
+					<ul>
+						<li class="menu-title"><span>Main Menu</span></li>
+						<li>
+							<ul>
+								<li>
+									<a href="@Url.Action("Dashboard", "Admin")" class="active">
+										<span>Dashboard </span>
+									</a>
+								</li>
+								<li class="submenu">
+									
+								
+								</li>
+								<li class="submenu">
+						<a href="javascript:void(0);"><i class="fa-solid fa-road"></i><span>Routes & Cities</span><span class="menu-arrow"></span></a>
+									<ul>
+										<li><a href="@Url.Action("GetAllCities","City")">Cities</a></li>
+										
+										<li><a href="@Url.Action("GetAllTerminal","Terminal")">Terminals</a></li>
+										<li><a href="@Url.Action("GetAllBoardingPoints", "BoardingPoint")">Boarding Points</a></li>
+										<li><a href="@Url.Action("GetAllRoute","Route")">Routes</a></li>
+										
+									</ul>
+								</li>
+								
+							</ul>
+						</li>
+						<li class="menu-title"><span>Management</span></li>
+						<li>
+							<ul>
+								<li>
+									<a href="@Url.Action("GetAllUsers", "User")"><i class="ti ti-user-up"></i><span>Manage User</span></a>
+								</li>
+								<li>
+									<a href="@Url.Action("GetAllCompany","BusCompany")"><i class="fa-solid fa-building"></i><span>Bus Company</span></a>
+								</li>
+								<li>
+									<a href="@Url.Action("GetAllBuses","Bus")"><i class="fa-solid fa-bus"></i><span>Manage Bus</span></a>
+								</li>
+								<li>
+									<a href="@Url.Action("GetAllDriver","Driver")"><i class="fa-solid fa-id-card"></i><span>Manage Driver</span></a>
+								</li>
+								<li>
+									<a href="@Url.Action("GetAllTravelTrips","TravelSchedules")"><i class="fa-solid fa-calendar-days"></i><span>Travel Schedules</span></a>
+								
+							</ul>
+						</li>
+						<li class="menu-title"><span>Booking Management</span></li>
+						<li>
+							<ul>
+								<li class="submenu">
+									<a href="javascript:void(0);">
+										<i class="ti ti-ticket"></i><span>Booking</span><span class="menu-arrow"></span>
+									</a>
+									<ul>
+										<li><a href="@Url.Action("GetAllTickets","TicketBooking")">All Bookings</a></li>
+										<li><a href="deal-reports.html">Confirm Booking</a></li>
+										<li><a href="contact-reports.html">Cancel Booking</a></li>
+								
+									</ul>
+								</li>
+							</ul>
+						</li>
+						
+						<li class="menu-title"><span>Payment Management</span></li>
+						<li>
+							<ul>
+								<li class="submenu">
+									<a href="javascript:void(0);">
+										<i class="ti ti-brand-apple-podcast"></i><span>Payment Management</span><span class="menu-arrow"></span>
+									</a>
+									<ul>
+										<li><a href="@Url.Action("GetAllPayment","Payment")">All Payment List</a></li>
+										<li><a href="membership-addons.html">Refund List</a></li>
+										 <li><a href="membership-transactions.html">Transactions</a></li>
+							</ul>
+								</li>
+							</ul>
+						</li>
+					
+						<li class="menu-title"><span>Settings</span></li>
+						<li>
+							<ul>
+								
+								<li class="submenu">
+									<a href="javascript:void(0);">
+										<i class="ti ti-world-cog"></i><span>Website Settings</span><span class="menu-arrow"></span>
+									</a>
+									<ul>
+										<li><a href="company-settings.html">Company Settings</a></li>
+										
+									</ul>
+								</li>
+							
+							</ul>
+						</li>
+						
+					</ul>
+				</div>
+			</div>
+
+		</div> 
+		<!-- Sidenav Menu End -->
+		<!-- ========================
+			Start Page Content
+		========================= -->
+		<div class="page-wrapper">
+			@RenderBody()
+
+
+		</div>
+
+				
+	</div>
+
+	
+		<!-- ========================
+			End Page Content
+		========================= -->
+
+
+
+
+	<!-- End Wrapper -->
+	<!-- jQuery -->
+	<script src="/assets/js/jquery-3.7.1.min.js"></script>
+
+	<!-- Bootstrap Core JS -->
+	<script src="/assets/js/bootstrap.bundle.min.js"></script>
+
+	<!-- Simplebar JS -->
+	<script src="/assets/plugins/simplebar/simplebar.min.js"></script>
+
+	<!-- Datatable JS -->
+	<script src="/assets/plugins/datatables/js/jquery.dataTables.min.js" ></script>
+	<script src="/assets/plugins/datatables/js/dataTables.bootstrap5.min.js"></script>
+
+	<!-- Daterangepicker JS -->
+	<script src="/assets/js/moment.min.js"></script>
+	<script src="/assets/plugins/daterangepicker/daterangepicker.js"></script>
+
+	<!-- Apexchart JS -->
+	<script src="/assets/plugins/apexchart/apexcharts.min.js" ></script>
+	<script src="/assets/plugins/apexchart/chart-data.js"></script>
+
+	<!-- Custom Json Js -->
+	<script src="/assets/json/deals-project.js" ></script>
+
+	<!-- Main JS -->
+	<script src="/assets/js/script.js"></script>
+	
+
+ 
+
+</body>
+
+</html>
+  

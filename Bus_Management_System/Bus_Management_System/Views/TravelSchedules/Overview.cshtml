@@ -1,0 +1,112 @@
+﻿@model Bus_Management_System.Models.TripViewModel.TripOverViewModel
+
+@{
+    Layout = "_AdminLayout";
+}
+
+<!-- Start Content -->
+<div class="content pb-0">
+
+    
+
+    <!-- start row-->
+    <div class="row">
+        <div class="col-lg-10 mx-auto">
+
+            <!-- start page header -->
+            <h6 class="mb-3 fw-normal fs-14"> <a href="@Url.Action("GetAllTravelTrips","TravelSchedules")"><i class="ti ti-arrow-left me-1"></i>Back to Trip</a></h6>
+            <!-- end page header -->
+
+            <div class="card">
+                <div class="card-body">
+                    <!-- Items -->
+                    <div class="border-1 border-bottom pb-3 mb-3" >
+                       
+                        <div>
+                            <p class="mb-1 fw-semibold">Trip No : <span class="text-primary">#@Model.TripId</span></p>
+                            <p class="mb-1">Travel Date: <span class="text-dark">
+                                    @{
+
+                                        var departureTime = Model.DepartureTime; // TimeSpan
+                                        var dtTime = DateTime.Today.Add(departureTime); // Add TimeSpan to Today
+
+                                        var arrivalTime = Model.ArrivalTime; // TimeSpan
+                                        var arTime = DateTime.Today.Add(arrivalTime); // Add TimeSpan to Today
+
+                                    }
+                                @Model.TravelDate</span></p>
+                            <p class="mb-0">Deprture Time : <span class="text-dark">@dtTime.ToString("h:mm tt")</span></p>
+                            <p class="mb-0">Arrival Time : <span class="text-dark">@arTime.ToString("h:mm tt")</span></p>
+                        </div>
+                    </div>
+
+                    <!-- start row -->
+                    <div class="row pb-3 border-1 border-bottom mb-4">
+                        <div class="col-lg-4">
+                           
+                            <h6 class="mb-1">Bus Name: @Model.BusName </h6>
+                            <p class="mb-1">Type: <span class="text-dark"> @Model.Type </span></p>
+                            <p class="mb-1"> Bus Number : <span class="text-dark"> @Model.BusNumber </span> </p>
+                            @* <p class="mb-0"> Phone : <span class="text-dark"> +1 987 654 3210</span> </p> *@
+                        </div> <!-- end col -->
+                        <div class="col-lg-4">
+                            @* <h5 class="mb-2 fs-14 fw-medium">To</h5> *@
+                            <h6 class="mb-1">Route,.</h6>
+                            <p class="mb-1">@Model.SourceCity → @Model.DestinationCity</p>
+                            @* <p class="mb-1"> Email : <span class="text-dark"><a href="https://crms.dreamstechnologies.com/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="61120013003e080f02525521060c00080d4f020e0c">[email&#160;protected]</a></span> </p>
+                            <p class="mb-0"> Phone : <span class="text-dark">+1 987 471 6589 </span> </p> *@
+                        </div> <!-- end col -->
+
+                        <div class="col-lg-4">
+
+                            <h6 class="mb-1">Driver</h6>
+                            <p class="mb-1">Name: <span class="text-dark"> @Model.FullName </span></p>
+                            <p class="mb-1"> Email : <span class="text-dark"> @Model.DriverEmail </span> </p>
+                            <p class="mb-0"> Phone : <span class="text-dark"> @Model.DriverPhone</span> </p>
+                        </div> <!-- end col -->
+
+                    </div>
+                    <!-- end row -->
+                    <!-- Items -->
+                    <div class="mb-4">
+                        <p>Invoice For : <span class="text-dark">Design & Development of Website</span> </p>
+                        <div>
+                            <!-- Table List -->
+                            <div class="table-responsive">
+                                <table class="table table-nowrap border">
+                                    <thead class="table-light">
+                                        <tr>
+                                            
+                                            <th>Total Seat</th>
+                                            <th>Seats Left</th>
+                                            <th>Fare Amount</th>
+                                            <th>Total</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                           
+                                            <td>40</td>
+                                            <td>5</td>
+                                            <td>$@Model.FareAmount</td>
+                                            <td>$5000</td>
+                                        </tr>
+                                       
+
+                                    </tbody>
+                                </table>
+                            </div>
+                            <!-- /Table List -->
+                        </div>
+                    </div>
+                    <!-- etart row -->
+                   
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <!-- end row-->
+
+</div>
+<!-- End Content -->

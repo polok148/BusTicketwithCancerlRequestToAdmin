@@ -1,0 +1,28 @@
+﻿
+.custom-pagination {
+    gap: 6px;
+}
+
+    .custom-pagination .page-item .page-link {
+        border-radius: 6px;
+        border: 1px solid #ddd;
+        padding: 8px 14px;
+        color: #333;
+        font-weight: 500;
+        transition: 0.2s;
+    }
+
+        .custom-pagination .page-item .page-link:hover {
+            background-color: #f2f2f2;
+            color: #000;
+        }
+
+    .custom-pagination .active .page-link {
+        background-color: #ff3b00;
+        border-color: #ff3b00;
+        color: white;
+    }
+
+    .custom-pagination .disabled .page-link {
+        color: #aaa;
+    }

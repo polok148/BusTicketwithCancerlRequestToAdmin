@@ -1,0 +1,195 @@
+﻿
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    background: #f4f7f6;
+}
+
+
+
+.content {
+    width: 100%;
+    max-width: 720px;
+    padding: 16px;
+    text-align: center;
+}
+
+h2 {
+    margin: 0 0 10px;
+    font-size: 34px;
+    color: #000;
+}
+
+.instruction {
+    margin: 0 auto;
+    color: #6b7280;
+    font-size: 15px;
+    line-height: 1.6;
+    max-width: 560px;
+}
+
+.phone-number {
+    color: #00a651;
+    font-weight: 700;
+}
+
+.otp-error {
+    color: #dc2626;
+    font-size: 14px;
+    font-weight: 600;
+    margin: 10px auto 0;
+    max-width: 600px;
+    text-align: center;
+    padding: 10px 12px;
+    border: 1px solid #fecaca;
+    background: #fef2f2;
+    border-radius: 8px;
+}
+
+
+
+
+
+.otp-group {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin: 26px 0 14px;
+    padding: 0 8px;
+    flex-wrap: nowrap;
+   
+}
+
+.otp-input {
+    width: 64px;
+    height: 66px;
+    border: 1px solid #d9e2ea;
+    border-radius: 12px;
+    background: #f7fafc;
+    font-size: 24px;
+    text-align: center;
+    outline: none;
+}
+
+    .otp-input:focus {
+        border: 2px solid #2aa865;
+        background: #ffffff;
+    }
+
+.verify-btn {
+    width: 100%;
+    max-width: 600px;
+    padding: 16px;
+    background: #0b8a3f;
+    border: 0;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 18px;
+    color: #ffffff;
+    cursor: pointer;
+}
+
+
+
+.otp-success {
+    color: #16a34a;
+    font-size: 14px;
+    font-weight: 600;
+    margin: 10px auto 0;
+    max-width: 600px;
+}
+/* Resend */
+.resend-form {
+    margin-top: 14px;
+    text-align: center;
+}
+
+.resend-btn {
+    background: transparent;
+    border: none;
+    color: #6b7280;
+    font-size: 14px;
+    cursor: pointer;
+    padding: 0;
+}
+
+    .resend-btn:disabled {
+        cursor: not-allowed;
+        opacity: 0.6;
+    }
+
+
+
+@media (max-width: 600px) {
+    body {
+        padding: 16px;
+    }
+
+    
+    h2 {
+        font-size: 28px;
+    }
+
+    
+    .otp-group {
+        gap: 6px;
+    }
+
+    ✅
+    .otp-input {
+        width: 50px;
+         height: 54px;
+         font-size: 20px;
+        
+    }
+}
+
+@media (max-width: 480px) {
+    .otp-group {
+        gap: 5px;
+    }
+
+    ✅
+    .otp-input {
+        width: 46px;
+        height: 50px;
+        font-size: 18px;
+    }
+}
+
+@media (max-width: 400px) {
+    .otp-group {
+        gap: 4px;
+    }
+
+    .otp-input {
+        width: 42px;
+        height: 48px;
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 360px) {
+    .otp-group {
+        gap: 3px;
+    }
+
+    .otp-input {
+        width: 38px;
+        height: 46px;
+        font-size: 14px;
+    }
+}
+
+
+
+
+body {
+     padding: 24px;
+    box-sizing: border-box;
+    
+}

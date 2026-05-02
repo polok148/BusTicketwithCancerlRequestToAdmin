@@ -1,0 +1,493 @@
+﻿@model Bus_Management_System.Models.EastTripManagementViewModel.PassengerBookingInfo
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            font-size: 12px;
+            background: #fff;
+            color: #000;
+            width: 794px;
+            margin: 0 auto;
+        }
+
+        .ticket-page {
+            border: 1px solid #000;
+            width: 100%;
+            margin: 20px auto;
+        }
+
+        /* ===== HEADER ===== */
+        .ticket-header {
+            padding: 15px 20px;
+            border-bottom: 1px solid #ccc;
+        }
+
+            .ticket-header h2 {
+                font-size: 15px;
+                font-weight: bold;
+                margin-bottom: 3px;
+            }
+
+            .ticket-header p {
+                font-size: 11px;
+                color: #444;
+            }
+
+        /* ===== SUMMARY TABLE ===== */
+        .summary-table {
+            width: 100%;
+            border-collapse: collapse;
+            border-top: 1px solid #000;
+        }
+
+        .summary-left {
+            width: 68%;
+            border: 1px solid #000;
+            padding: 10px 15px;
+            vertical-align: top;
+        }
+
+        .summary-right {
+            width: 32%;
+            border: 1px solid #000;
+            padding: 10px 15px;
+            vertical-align: top;
+            background: #f9f9f9;
+        }
+
+        /* PNR Line */
+        .pnr-line {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 10px;
+        }
+
+            .pnr-line td {
+                padding: 0;
+                font-size: 13px;
+            }
+
+            .pnr-line .pnr-val {
+                font-weight: bold;
+                font-size: 14px;
+            }
+
+            .pnr-line .date-val {
+                font-weight: bold;
+                font-size: 14px;
+                text-align: right;
+            }
+
+        /* Info Grid */
+        .info-grid {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+            .info-grid td {
+                padding: 3px 5px;
+                font-size: 12px;
+                vertical-align: top;
+            }
+
+            .info-grid .lbl {
+                font-weight: bold;
+                text-align: right;
+                white-space: nowrap;
+                width: 110px;
+            }
+
+        /* Payment Box */
+        .pay-title {
+            font-weight: bold;
+            text-decoration: underline;
+            font-size: 13px;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .pay-row {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 5px;
+        }
+
+            .pay-row td {
+                font-size: 12px;
+                padding: 3px 0;
+            }
+
+            .pay-row .pay-lbl {
+                font-weight: bold;
+                width: 100px;
+            }
+
+            .pay-row .pay-val {
+                text-align: right;
+            }
+
+        /* ===== PASSENGER SECTION ===== */
+        .passenger-section {
+            border-top: 2px solid #000;
+            border-bottom: 2px solid #000;
+        }
+
+        .passenger-head {
+            width: 100%;
+            border-collapse: collapse;
+            border-bottom: 1px solid #000;
+        }
+
+            .passenger-head td {
+                text-align: center;
+                font-weight: bold;
+                font-size: 13px;
+                padding: 7px;
+                width: 50%;
+            }
+
+                .passenger-head td:first-child {
+                    border-right: 1px solid #000;
+                }
+
+        .passenger-data {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+            .passenger-data td {
+                text-align: center;
+                padding: 7px;
+                font-size: 13px;
+                width: 50%;
+            }
+
+                .passenger-data td:first-child {
+                    border-right: 1px solid #000;
+                }
+
+        /* ===== POWERED BY ===== */
+        .powered-bar {
+            border-top: 1px solid #ccc;
+            padding: 8px 20px;
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+            .powered-bar td {
+                vertical-align: middle;
+                padding: 3px 10px;
+            }
+
+        .powered-small {
+            font-size: 10px;
+            color: #888;
+        }
+
+        .powered-big {
+            font-size: 15px;
+            font-weight: bold;
+        }
+
+        /* ===== BOTTOM SUMMARY ===== */
+        .bottom-section {
+            border-top: 2px solid #000;
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .bottom-left {
+            width: 35%;
+            padding: 12px 15px;
+            vertical-align: top;
+            border-right: 1px solid #ccc;
+        }
+
+        .bottom-right {
+            width: 65%;
+            padding: 12px 15px;
+            vertical-align: top;
+        }
+
+        .bottom-title {
+            font-weight: bold;
+            font-size: 13px;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .bottom-info {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+            .bottom-info td {
+                padding: 3px 5px;
+                font-size: 12px;
+                vertical-align: top;
+            }
+
+            .bottom-info .lbl {
+                font-weight: bold;
+                text-align: right;
+                white-space: nowrap;
+                width: 120px;
+            }
+
+        /* ===== TERMS ===== */
+        .terms-section {
+            border-top: 2px solid #000;
+            padding: 12px 20px;
+        }
+
+        .terms-title {
+            font-weight: bold;
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .terms-grid {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+            .terms-grid td {
+                vertical-align: top;
+                width: 50%;
+                padding: 0 10px 0 0;
+                font-size: 11px;
+                line-height: 1.6;
+            }
+
+            .terms-grid ol {
+                padding-left: 15px;
+            }
+
+            .terms-grid li {
+                margin-bottom: 5px;
+            }
+    </style>
+</head>
+<body>
+    <div class="ticket-page">
+
+      
+        <div class="ticket-header">
+            <h2>@Model.BusName (@Model.BusType)</h2>
+            <p>www.EasyTripBD.com | support@easytripbd.com | 01XXXXXXXXX</p>
+        </div>
+
+       
+        <table class="summary-table">
+            <tr>
+                <td class="summary-left">
+
+                   
+                    <table class="pnr-line">
+                        <tr>
+                            <td>
+                                <span>TRN : </span>
+                                <span class="pnr-val">@Model.TransectionId</span>
+                            </td>
+                            <td style="text-align:right;">
+                                <span>Trip Date: </span>
+                                <span class="date-val">@Model.TravelDate</span>
+                            </td>
+                        </tr>
+                    </table>
+
+                 
+                    <table class="info-grid">
+                        <tr>
+                            <td class="lbl">From :</td>
+                            <td>@Model.SourceCity</td>
+                            <td class="lbl">To :</td>
+                            <td>@Model.DestinationCity</td>
+                        </tr>
+                        <tr>
+                            <td class="lbl">Boarding :</td>
+                            <td>@Model.BoardingPoint</td>
+                            <td class="lbl">Dropping :</td>
+                            <td>@Model.DestinationCity</td>
+                        </tr>
+                        <tr>
+                            <td class="lbl">Departure :</td>
+                            <td>@Model.TravelDate @Model.DepartureTime</td>
+                            <td class="lbl">Reporting :</td>
+                            <td><strong>@Model.ReportingBy</strong></td>
+                        </tr>
+                        <tr>
+                            <td class="lbl">Booked On :</td>
+                            <td>@Model.BookingDate</td>
+                            <td class="lbl">Booked By :</td>
+                            <td>Web User</td>
+                        </tr>
+                    </table>
+
+                </td>
+
+               
+                <td class="summary-right">
+                    <span class="pay-title">Payment Details</span>
+                    <table class="pay-row">
+                        <tr>
+                            <td class="pay-lbl">Ticket Price :</td>
+                            <td class="pay-val">BDT @Model.TotalAmount.ToString("0.00")</td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+        </table>
+
+      
+        <div class="passenger-section">
+            <table class="passenger-head">
+                <tr>
+                    <td>Passenger</td>
+                    <td>Seat(s)</td>
+                </tr>
+            </table>
+            <table class="passenger-data">
+                <tr>
+                    <td>@Model.PassengerName</td>
+                    <td><strong>[ @string.Join(", ", Model.SeatNames) ]</strong></td>
+                </tr>
+            </table>
+        </div>
+
+     
+        <table class="powered-bar">
+            <tr>
+                <td>
+                    <div class="powered-small">Powered by</div>
+                    <div class="powered-big">www.EasyTripBD.com</div>
+                </td>
+                <td style="text-align:center;">
+                    <div class="powered-small">Write to us</div>
+                    <div class="powered-big">support@easytripbd.com</div>
+                </td>
+                <td style="text-align:right;">
+                    <div class="powered-small">Call us</div>
+                    <div class="powered-big">01XXXXXXXXX</div>
+                </td>
+            </tr>
+        </table>
+
+      
+        <table class="bottom-section">
+            <tr>
+                <td class="bottom-left">
+                    <span class="bottom-title">Payment Details</span>
+                    <table class="bottom-info">
+                        <tr>
+                            <td class="lbl">Original Ticket Price :</td>
+                            <td>BDT @Model.TotalAmount.ToString("0.00")</td>
+                        </tr>
+                    </table>
+                </td>
+                <td class="bottom-right">
+                    <table class="bottom-info">
+                        <tr>
+                            <td class="lbl">TRN :</td>
+                            <td>@Model.TransectionId (@Model.BusName)</td>
+                        </tr>
+                        <tr>
+                            <td class="lbl">Issued On :</td>
+                            <td>@Model.BookingDate (By: @Model.BookedBy)</td>
+                        </tr>
+                        <tr>
+                            <td class="lbl">Trip Date :</td>
+                            <td>@Model.TravelDate</td>
+                        </tr>
+                        <tr>
+                            <td class="lbl">Coach :</td>
+                            <td>
+                                <strong>
+                                    #@Model.BusNumber / @Model.SourceCity to @Model.DestinationCity
+                                </strong>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="lbl">Boarding :</td>
+                            <td>@Model.BoardingPoint</td>
+                        </tr>
+                        <tr>
+                            <td class="lbl">Departure Time :</td>
+                            <td>
+                                @Model.TravelDate @Model.DepartureTime
+                                (Reporting: @Model.ReportingBy)
+                            </td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+        </table>
+
+       
+        <div class="terms-section">
+            <div class="terms-title">Terms & Conditions:</div>
+            <table class="terms-grid">
+                <tr>
+                    <td>
+                        <ol>
+                            <li>এই টিকেট EasyTripBD.com এর পক্ষ থেকে ইস্যু করা হয়েছে।</li>
+                            <li>যাত্রীদের বাস ছাড়ার ২০ মিনিট আগে বোর্ডিং পয়েন্টে উপস্থিত থাকতে হবে।</li>
+                            <li>টিকেটের কাগজ কপি ছাড়া যাত্রীরা বাসে উঠতে পারবেন না।</li>
+                            <li>অবৈধ পণ্য বহন করলে যাত্রী সম্পূর্ণ দায়ী থাকবেন।</li>
+                        </ol>
+                    </td>
+                    <td>
+                        <ol start="5">
+                            <li>প্রতিটি যাত্রী ১০ কেজি পর্যন্ত মালামাল বহন করতে পারবেন।</li>
+                            <li>
+                                <strong>বাতিল ও ফেরত নীতি:</strong>
+                                ট্রিপের ১২ ঘণ্টা আগে বাতিলের আবেদন করতে হবে।
+                                এরপর বাতিল করলে ২৪ ঘণ্টার মধ্যে আবেদন করতে হবে।
+                            </li>
+                        </ol>
+                    </td>
+                </tr>
+            </table>
+        </div>
+
+    </div>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

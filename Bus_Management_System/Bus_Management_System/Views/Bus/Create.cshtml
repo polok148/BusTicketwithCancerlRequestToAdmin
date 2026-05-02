@@ -1,0 +1,105 @@
+﻿@model Bus_Management_System.Models.BusManagement.BusViewModel
+@{
+	Layout = "_AdminLayout";
+}
+
+<!-- Page Content -->
+<div class="container mt-4">
+	@if (ViewBag.Error != null)
+	{
+		<div class="alert alert-primary" role="alert">
+			<strong>Error - </strong> @ViewBag.Error
+		</div>
+	}
+	<div class="card">
+		<div class="card-header d-flex align-items-center justify-content-between gap-2 flex-wrap">
+			<h5>Add New Bus</h5>
+			<a href="@Url.Action("GetAllBuses","Bus")" class="btn btn-primary btn-sm">Back<i class="ti ti-chevron-right ms-1"></i></a>
+		</div>
+		<div class="card-body">
+			<form asp-action="Create" asp-controller="Bus" method="post">
+
+				<div class="row">
+					
+
+					<div class="col-md-6">
+						<div class="mb-3">
+							<label class="form-label">Bus Name <span class="text-danger">*</span></label>
+							<select asp-for="BusCompanyId" class="form-select">
+								<option value="">-- Select Bus --</option>
+								@if (Model != null)
+								{
+									if (Model.busCompanies != null)
+									{
+										foreach (var busname in Model.busCompanies)
+										{
+									<option value="@busname.BusCompanyId">@busname.CompanyName</option>
+										}
+									}
+								}
+							
+								</select>
+							<span class="text-danger" asp-validation-for="BusCompanyId"></span> 
+						</div>
+					</div>
+
+					<div class="col-md-6">
+						<div class="mb-3">
+							<label class="form-label">Bus Number <span class="text-danger">*</span></label>
+							<input type="text" asp-for="BusNumber" class="form-control" />
+							<span class="text-danger" asp-validation-for="BusNumber"></span>
+						</div>
+					</div>
+
+					<div class="col-md-6">
+						<div class="mb-3">
+							<label class="form-label">Seat Capacity<span class="text-danger">*</span></label>
+							<input type="text" asp-for="Capacity" class="form-control" />
+							 <span class="text-danger" asp-validation-for="Capacity"></span>
+						</div>
+					</div>
+
+					<div class="col-md-6">
+						<div class="mb-3">
+							<label class="form-label">Bus Type <span class="text-danger">*</span></label>
+							<select asp-for="Type" class="form-select">
+								<option value="">-- Select Type --</option>
+
+								<option value="1" style="color: blue;">AC</option>
+								<option value="0" style="color: gray;">Non AC</option>
+							</select>
+							<span class="text-danger" asp-validation-for="Type"></span>
+						</div>
+					</div>
+
+					<div class="col-md-6">
+						<div class="mb-3">
+							<label class="form-label">Status <span class="text-danger">*</span></label>
+							<select asp-for="Status" class="form-select">
+								<option value="">-- Select Status --</option>
+
+								<option value="1" style="color: green;">Active</option>
+								<option value="0" style="color: red;">Inactive</option>
+							</select>
+							<span class="text-danger" asp-validation-for="Status"></span>
+						</div>
+					</div>
+
+				</div>
+
+
+
+				<div class="d-flex justify-content-end">
+					<button type="reset" class="btn btn-light me-2">Cancel</button>
+					<button type="submit" class="btn btn-primary">Create New</button>
+				</div>
+
+			</form>
+		</div>
+	</div>
+</div>
+
+<!-- Scripts -->
+<script src="/assets/js/jquery-3.7.1.min.js"></script>
+<script src="/assets/js/bootstrap.bundle.min.js"></script>
+<script src="/assets/plugins/select2/js/select2.min.js"></script>

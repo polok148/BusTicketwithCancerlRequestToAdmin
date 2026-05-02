@@ -1,0 +1,176 @@
+﻿@model Bus_Management_System.Models.TripViewModel.TripRouteBusDriverViewModel
+
+@{
+	Layout = "_AdminLayout";
+}
+
+<!-- jQuery -->
+<!-- jQuery first -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<!-- Bootstrap CSS (optional for styling) -->
+
+<!-- Bootstrap Datepicker CSS & JS -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-datepicker@1.10.0/dist/css/bootstrap-datepicker.min.css">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap-datepicker@1.10.0/dist/js/bootstrap-datepicker.min.js"></script>
+
+<!-- Page Content -->
+<div class="container mt-4">
+	@if (ViewBag.Error != null)
+	{
+		<div class="alert alert-primary" role="alert">
+			<strong>Error - </strong> @ViewBag.Error
+		</div>
+	}
+	<div class="card">
+		<div class="card-header d-flex align-items-center justify-content-between gap-2 flex-wrap">
+			<h5>Add New Route</h5>
+			<a href="@Url.Action("GetAllTravelTrips","TravelSchedules")" class="btn btn-primary btn-sm">Back<i class="ti ti-chevron-right ms-1"></i></a>
+		</div>
+		<div class="card-body">
+			<form asp-action="Create" asp-controller="TravelSchedules" method="post">
+
+				<div class="row">
+
+
+					<div class="col-md-6">
+						<div class="mb-3">
+							<label class="form-label">Route<span class="text-danger">*</span></label>
+							<select asp-for="RouteId" class="form-select">
+								<option value="0">-- Select Route --</option>
+
+								@if (Model.Routes != null)
+								{
+									foreach (var route in Model.Routes)
+									{
+
+										<option value="@route.RouteId">@route.SourceCity.CityName → @route.DestinationCity.CityName</option>
+									}
+									
+								}
+							
+									
+
+							</select>
+							<span class="text-danger" asp-validation-for="RouteId"></span>
+						</div>
+					</div>
+
+					<div class="col-md-6">
+						<div class="mb-3">
+							<label class="form-label">Bus <span class="text-danger">*</span></label>
+							<select asp-for="BusId" class="form-select">
+								<option value="0">-- Select Bus --</option>
+								    
+								@if (Model.Buses != null)
+								{
+									foreach (var bus in Model.Buses)
+									{
+
+										<option value="@bus.BusId">@($"{bus.Company.CompanyName}-{bus.BusNumber}({bus.Type})")</option>
+									}
+
+								}
+
+										
+								</select>
+							<span class="text-danger" asp-validation-for="BusId"></span>
+						</div>
+					</div>
+
+					<div class="col-md-6">
+						<div class="mb-3">
+							<label class="form-label">Driver <span class="text-danger">*</span></label>
+							<select asp-for="DriverId" class="form-select">
+								<option value="0">-- Select Driver --</option>
+
+								@if (Model.Drivers != null)
+								{
+									foreach(var driver in Model.Drivers)
+									{
+										<option value="@driver.DriverId" style="color:green">@driver.FullName</option>
+									}
+								}
+
+							
+								
+
+							</select>
+							<span class="text-danger" asp-validation-for="DriverId"></span>
+						</div>
+					</div>
+
+					<div class="col-md-6">
+						<div class="mb-3">
+							<label class="form-label">Travel Date <span class="text-danger">*</span></label>
+							<input type="text" asp-for="TravelDate" class="form-control  datepicker" autocomplete="off" />
+							<span class="text-danger" asp-validation-for="TravelDate"></span>
+						</div>
+					</div>
+
+					<div class="col-md-6">
+						<div class="mb-3">
+							<label class="form-label">Departure Time <span class="text-danger">*</span></label>
+							<input type="time" asp-for="DeparetureTime" class="form-control" />
+							<span class="text-danger" asp-validation-for="DeparetureTime"></span>
+						</div>
+					</div>
+
+					<div class="col-md-6">
+						<div class="mb-3">
+							<label class="form-label">Arrival Time <span class="text-danger">*</span></label>
+							<input type="time" asp-for="ArrivalTime" class="form-control" />
+							<span class="text-danger" asp-validation-for="ArrivalTime"></span>
+						</div>
+					</div>
+
+					<div class="col-md-6">
+						<div class="mb-3">
+							<label class="form-label">Fare Amount <span class="text-danger">*</span></label>
+							<input type="number" asp-for="FareAmount" class="form-control" />
+							<span class="text-danger" asp-validation-for="FareAmount"></span>
+						</div>
+					</div>
+
+
+					<div class="col-md-6">
+						<div class="mb-3">
+							<label class="form-label">Status <span class="text-danger">*</span></label>
+							<select asp-for="Status" class="form-select">
+								<option value="0">-- Select Status --</option>
+
+								<option value="1" style="color:green">Active</option>
+								<option value="2" style="color:red">Inactive</option>
+
+							</select>
+							<span class="text-danger" asp-validation-for="Status"></span>
+						</div>
+					</div>
+
+				</div>
+
+				<div class="d-flex justify-content-end">
+					<button type="reset" class="btn btn-light me-2">Cancel</button>
+					<button type="submit" class="btn btn-primary">Create New</button>
+				</div>
+
+			</form>
+		</div>
+	</div>
+</div>
+
+<script>
+	$(document).ready(function () {
+		$('.datepicker').datepicker({
+			format: "dd M yyyy",   // 14 Mar 2026
+			autoclose: true,
+			todayHighlight: true
+		});
+	});
+</script>
+
+
+<!-- Scripts -->
+@* <script src="/assets/js/jquery-3.7.1.min.js"></script> *@
+<script src="/assets/js/bootstrap.bundle.min.js"></script>
+<script src="/assets/plugins/select2/js/select2.min.js"></script>
+

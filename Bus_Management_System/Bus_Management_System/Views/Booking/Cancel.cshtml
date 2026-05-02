@@ -1,0 +1,157 @@
+﻿@{
+    Layout = "_EasyTripBDLayout";
+}
+
+<style>
+    /* Cancel button */
+    .booking-table .booking-cancel-btn {
+        appearance: none;
+        -webkit-appearance: none;
+        background: #dc3545 !important;
+        color: #fff !important;
+        border: none !important;
+        padding: 8px 14px;
+        border-radius: 6px;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: .2s;
+        white-space: nowrap;
+        width: 100%;
+    }
+
+        .booking-table .booking-cancel-btn:hover {
+            background: #c82333 !important;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 8px rgba(220,53,69,.3);
+        }
+
+    /*  status*/
+    .col-status {
+        width: 120px;
+        min-width: 120px;
+        text-align: center;
+    }
+
+    .booking-status-badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 6px 14px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 700;
+        white-space: nowrap;
+        line-height: 1;
+    }
+
+        .booking-status-badge.status-confirmed {
+            background: #dcfce7 !important;
+            color: #166534 !important;
+            border: 1px solid #16a34a !important;
+        }
+
+        .booking-status-badge.status-pending {
+            background: #fef3c7 !important;
+            color: #92400e !important;
+            border: 1px solid #f59e0b !important;
+        }
+
+        .booking-status-badge.status-cancelled {
+            background: #fee2e2 !important;
+            color: #991b1b !important;
+            border: 1px solid #ef4444 !important;
+        }
+
+        .booking-status-badge.status-failed {
+            background: #e5e7eb !important;
+            color: #374151 !important;
+            border: 1px solid #9ca3af !important;
+        }
+
+        .booking-status-badge.status-default {
+            background: #e0f2fe !important;
+            color: #075985 !important;
+            border: 1px solid #38bdf8 !important;
+        }
+
+</style>
+
+<div class="cancel-ticket-container">
+    <h1 class="page-title">Cancel Ticket</h1>
+
+    <div class="content-wrapper">
+        <!-- Left Form -->
+        <div class="form-section">
+            <div class="form-group">
+                <label for="pnr">Ticket PNR<span class="required">*</span></label>
+                <input type="text" id="pnr" placeholder="Enter Ticket PNR">
+            </div>
+
+            <div class="form-group">
+                <label for="mobile">Mobile<span class="required">*</span></label>
+                <input type="text" id="mobile" placeholder="Enter Mobile Number">
+            </div>
+
+            <button type="button" class="btn-submit" onclick="searchTicket()">Get Ticket Details</button>
+        </div>
+
+        <!-- Right Info (Always visible) -->
+        <div class="info-section" id="infoSection">
+            <div class="info-card">
+                <div class="info-icon-circle"><span>i</span></div>
+                <p class="info-text">
+                    If you have a confirmed ticket booked through www.EasyTripBD.com, please enter your ticket PNR and the mobile number used during purchase.<br><br>
+
+                    Tickets cancelled within 24 hours of booking are eligible for a full refund. The refund will be processed within 5 to 7 working days after successful cancellation.<br><br>
+
+                    Read our <a href="#" class="link-green">Cancellation and Refund</a> policies.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Booking Details BELOW form + info section -->
+    <div class="booking-section" id="bookingSection" style="display:none;">
+        <div class="booking-card">
+            <div class="booking-header">
+                <h2 class="booking-title">Booking Details</h2>
+
+            </div>
+
+            <!-- TABLE -->
+            <div class="table-wrapper">
+                <table class="booking-table">
+                    <thead>
+                        <tr>
+                            <th class="col-trn">TRN</th>
+                            <th class="col-passenger">Passenger</th>
+                            <th class="col-route">Route</th>
+                            <th class="col-date">Journey Date</th>
+                            <th class="col-seat">Seat</th>
+                            <th class="col-amount">Amount</th>
+                            <th class="col-amount">Status</th>
+                            <th class="col-amount">RefundStatus</th>
+                            <th class="col-action">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="bookingTableBody">
+                        <!-- Dynamic rows -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Booking Info Grid -->
+            <div class="booking-info-grid" id="bookingInfoGrid"></div>
+
+            <div class="cancel-notice">
+                <strong>⚠ Cancellation Policy:</strong>
+                If you cancel within 24 hours of journey, only 100% will be refunded.
+            </div>
+
+            <button class="btn-back" onclick="backToInfo()">← Search Another Ticket</button>
+        </div>
+    </div>
+</div>
+
+<script src="~/assets/js/ticket-cancellation.js"></script>

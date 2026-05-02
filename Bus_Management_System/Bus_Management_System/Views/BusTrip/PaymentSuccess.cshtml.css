@@ -1,0 +1,105 @@
+﻿:root {
+    --pay-bg: #f5f7fb;
+    --pay-text: #0f172a;
+    --pay-muted: #6b7280;
+    --pay-primary: #1d4ed8;
+    --pay-success: #16a34a;
+}
+
+body {
+    background: var(--pay-bg);
+    color: var(--pay-text);
+    font-family: system-ui,-apple-system,"Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+
+/* Banner */
+.pay-hero {
+    background: linear-gradient(135deg,#0f766e 0%,#16a34a 55%,#22c55e 100%);
+    border-radius: 16px;
+    padding: 18px 18px;
+    box-shadow: 0 14px 40px rgba(2,44,34,.18);
+}
+
+.pay-hero__icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255,255,255,.16);
+    color: #fff;
+    font-size: 20px;
+}
+
+.pay-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: rgba(255,255,255,.16);
+    color: #fff;
+    font-weight: 600;
+    font-size: .85rem;
+    line-height: 1;
+}
+
+/* FLAT — no box, no shadow, no border, just blends with body */
+.pay-flat {
+    padding: 0;
+    margin: 0;
+}
+
+.pay-divider {
+    height: 1px;
+    background: rgba(15,23,42,.10);
+}
+
+.pay-item {
+    background: #eef1f6;
+    border-radius: 12px;
+    padding: 12px 14px;
+    transition: background .2s;
+}
+
+    .pay-item:hover {
+        background: #e4e8ef;
+    }
+
+.pay-item__k {
+    font-size: .82rem;
+    color: var(--pay-muted);
+    margin-bottom: 2px;
+}
+
+.pay-item__v {
+    font-weight: 600;
+    color: var(--pay-text);
+}
+
+.mono {
+    font-family: ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;
+    color: #334155;
+}
+
+.pay-btn {
+    border-radius: 12px;
+}
+
+.btn-primary {
+    background: var(--pay-primary);
+    border-color: var(--pay-primary);
+    box-shadow: 0 8px 20px rgba(29,78,216,.20);
+}
+
+    .btn-primary:hover {
+        background: #1e40af;
+        border-color: #1e40af;
+    }
+
+@media(max-width:576px) {
+    .pay-hero {
+        padding: 16px;
+        border-radius: 14px;
+    }
+}

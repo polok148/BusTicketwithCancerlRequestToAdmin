@@ -1,0 +1,165 @@
+﻿@model Bus_Management_System.Models.EastTripManagementViewModel.PassengerBookingInfo
+@{
+    Layout = "_EasyTripBDLayout";
+}
+
+<!-- Action Buttons (Hidden on Print) -->
+<div class="action-buttons no-print">
+    <!-- Back to Home Button -->
+    <a asp-controller="Home" asp-action="Index" class="btn btn-secondary">
+        <i class="fa-solid fa-house"></i> Back to Home
+    </a>
+
+
+    <!-- Download Button (Triggers Print Dialog) -->
+    <button onclick="downloadTicket()" class="btn btn-success">
+        <i class="fa-solid fa-download"></i> Download Ticket
+    </button>
+</div>
+
+<div class="ticket-container" id="ticketContent">
+    <div class="ticket-page">
+
+        <div class="ticket-header">
+            <h2>@Model.BusName (@Model.BusType)</h2>
+            <p>www.EasyTripBD.com | support@easytripbd.com | 01XXXXXXXXX</p>
+        </div>
+
+        <div class="summary-wrapper">
+            <div class="summary-left">
+                <div class="pnr-line">
+                    <span>TRN: <span class="pnr-val">@Model.TransectionId</span></span>
+                    <span>Trip Date: <span class="date-val">@Model.TravelDate</span></span>
+                </div>
+
+                <table class="info-grid">
+                    <tr>
+                        <td class="lbl">From :</td>
+                        <td>@Model.SourceCity</td>
+                        <td class="lbl">To :</td>
+                        <td>@Model.DestinationCity</td>
+                    </tr>
+                    <tr>
+                        <td class="lbl">Boarding :</td>
+                        <td>@Model.BoardingPoint</td>
+                        <td class="lbl">Dropping :</td>
+                        <td>@Model.DestinationCity</td>
+                    </tr>
+                    <tr>
+                        <td class="lbl">Departure :</td>
+                        <td>@Model.TravelDate @Model.DepartureTime</td>
+                        <td class="lbl">Reporting :</td>
+                        <td><strong>@Model.ReportingBy</strong></td>
+                    </tr>
+                    <tr>
+                        <td class="lbl">Booked On :</td>
+                        <td>@Model.BookingDate</td>
+                        <td class="lbl">Booked By :</td>
+                        <td>Web User</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="summary-right">
+                <span class="pay-title">Payment Details</span>
+                <table class="pay-row">
+                    <tr>
+                        <td class="pay-lbl">Ticket Price :</td>
+                        <td class="pay-val">BDT @Model.TotalAmount.ToString("0.00")</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="passenger-section">
+            <div class="passenger-head">
+                <div>Passenger</div>
+                <div>Seat(s)</div>
+            </div>
+            <div class="passenger-data">
+                <div>@Model.PassengerName</div>
+                <div><strong>[ @string.Join(", ", Model.SeatNames) ]</strong></div>
+            </div>
+        </div>
+
+        <div class="powered-bar">
+            <div class="powered-item">
+                <div class="powered-small">Powered by</div>
+                <div class="powered-big">www.EasyTripBD.com</div>
+            </div>
+            <div class="powered-item">
+                <div class="powered-small">Write to us</div>
+                <div class="powered-big">support@easytripbd.com</div>
+            </div>
+            <div class="powered-item">
+                <div class="powered-small">Call us</div>
+                <div class="powered-big">01XXXXXXXXX</div>
+            </div>
+        </div>
+
+        <div class="bottom-wrapper">
+            <div class="bottom-left">
+                <span class="bottom-title">Payment Details</span>
+                <table class="bottom-info">
+                    <tr>
+                        <td class="lbl">Ticket Price :</td>
+                        <td>BDT @Model.TotalAmount.ToString("0.00")</td>
+                    </tr>
+                </table>
+            </div>
+            <div class="bottom-right">
+                <table class="bottom-info">
+                    <tr>
+                        <td class="lbl">TRN :</td>
+                        <td>@Model.TransectionId (@Model.BusName)</td>
+                    </tr>
+                    <tr>
+                        <td class="lbl">Issued On :</td>
+                        <td>@Model.BookingDate (By: @Model.BookedBy)</td>
+                    </tr>
+                    <tr>
+                        <td class="lbl">Trip Date :</td>
+                        <td>@Model.TravelDate</td>
+                    </tr>
+                    <tr>
+                        <td class="lbl">Coach :</td>
+                        <td><strong>#@Model.BusNumber / @Model.SourceCity to @Model.DestinationCity</strong></td>
+                    </tr>
+                    <tr>
+                        <td class="lbl">Boarding :</td>
+                        <td>@Model.BoardingPoint</td>
+                    </tr>
+                    <tr>
+                        <td class="lbl">Departure Time :</td>
+                        <td>@Model.TravelDate @Model.DepartureTime (Reporting: @Model.ReportingBy)</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="terms-section">
+            <div class="terms-title">Terms & Conditions:</div>
+            <div class="terms-grid">
+                <ol>
+                    <li>এই টিকেট EasyTripBD.com এর পক্ষ থেকে ইস্যু করা হয়েছে।</li>
+                    <li>যাত্রীদের বাস ছাড়ার ২০ মিনিট আগে বোর্ডিং পয়েন্টে উপস্থিত থাকতে হবে।</li>
+                    <li>টিকেটের কাগজ কপি ছাড়া যাত্রীরা বাসে উঠতে পারবেন না।</li>
+                    <li>অবৈধ পণ্য বহন করলে যাত্রী সম্পূর্ণ দায়ী থাকবেন।</li>
+                </ol>
+                <ol start="5">
+                    <li>প্রতিটি যাত্রী ১০ কেজি পর্যন্ত মালামাল বহন করতে পারবেন।</li>
+                    <li><strong>বাতিল ও ফেরত নীতি:</strong> ট্রিপের ১২ ঘণ্টা আগে বাতিলের আবেদন করতে হবে। এরপর বাতিল করলে ২৪ ঘণ্টার মধ্যে আবেদন করতে হবে।</li>
+                </ol>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    // Simple function to trigger browser print dialog
+    // User can then select "Save as PDF" as the destination
+    function downloadTicket() {
+        window.print();
+    }
+</script>
